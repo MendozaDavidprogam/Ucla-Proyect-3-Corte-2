@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda de Videojuegos Digitales - HTML Plano</title>
+</head>
+
+<body>
+
+  <section id="tienda">
+    <h2>Tienda de Videojuegos Digitales y Licencias (HTML Plano)</h2>
+    <button id="tienda_btNuevoItem">Nuevo ítem</button>
+    <hr>
+    <div id="tienda_lstItems"></div>
+    <hr>
+    <div>Total facturado en tienda: $<span id="tienda_lblTotalFacturado">0.00</span></div>
+    <div>Total en créditos de bono otorgados: $<span id="tienda_lblTotalBonos">0.00</span></div>
+    <div>Espacio total reservado en la nube: <span id="tienda_lblTotalNube">0.0</span> GB</div>
+  </section>
+
+  <section id="item" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 320px;">
+    <h5>Registrar ítem</h5>
+    <div>
+      <label>ID:
+        <input type="text" id="item_inId" placeholder="Ej: G01">
+      </label>
+    </div>
+    <div>
+      <label>Nombre:
+        <input type="text" id="item_inNombre" placeholder="Ej: Elden Shadow">
+      </label>
+    </div>
+    <div>
+      <label>Precio base ($):
+        <input type="number" id="item_inPrecioBase" min="0" step="0.01" placeholder="Ej: 50">
+      </label>
+    </div>
+    <div>
+      <label>Tipo:
+        <select id="item_selTipo">
+          <option value="juego">Juego / DLC</option>
+          <option value="monedas">Monedas virtuales</option>
+        </select>
+      </label>
+    </div>
+    <div id="item_rowJuego">
+      <div>
+        <label>
+          <input type="checkbox" id="item_chkGamePass"> Suscripción GamePass activa (-20%)
+        </label>
+      </div>
+      <div>
+        <label>
+          <input type="checkbox" id="item_chkEdicionDeluxe"> Incluye DLC / edición deluxe (+15 GB)
+        </label>
+      </div>
+    </div>
+    <br>
+    <button id="item_btCancelar">Cancelar</button>
+    <button id="item_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import cTienda from "./dist/controllers/cTienda.js";
+    import cItem from "./dist/controllers/cItem.js";
+
+    import vTiendaPlain from "./dist/views/vTiendaPlain.js";
+    import vItemPlain from "./dist/views/vItemPlain.js";
+
+    const vistaTienda = new vTiendaPlain();
+    const vistaItem = new vItemPlain();
+
+    const controladorItem = new cItem(vistaItem);
+    new cTienda(vistaTienda, controladorItem);
+  </script>
+</body>
+
+</html>

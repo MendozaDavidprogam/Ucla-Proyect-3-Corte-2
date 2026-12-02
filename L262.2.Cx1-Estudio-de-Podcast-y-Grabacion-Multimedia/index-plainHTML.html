@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio de Podcast y Grabación Multimedia - HTML Plano</title>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Estudio de Podcast y Grabación Multimedia (HTML Plano)</h2>
+    <button type="button" id="body_btNuevoServicio">Nuevo servicio</button>
+    <hr>
+    <div id="body_lstServicios"></div>
+    <hr>
+    <div>Ingreso total del estudio: $<span id="body_lblIngresoTotal">0.00</span></div>
+    <div>Promedio de horas reservadas: <span id="body_lblPromedioHoras">0.00</span> h</div>
+    <div>Cliente con mayor volumen de datos: <span id="body_lblClienteMaxDato">—</span></div>
+  </section>
+
+  <section id="servicio" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 320px;">
+    <h5>Registrar servicio</h5>
+    <div>
+      <label>Nombre del cliente:
+        <input type="text" id="ser_inNombreCliente" placeholder="Ej.: María">
+      </label>
+    </div>
+    <div>
+      <label>Horas reservadas:
+        <input type="number" id="ser_inHorasReservadas" min="0.1" step="any" placeholder="Ej.: 2">
+      </label>
+    </div>
+    <div>
+      <label>Tipo de servicio:
+        <select id="ser_selTipoServicio">
+          <option value="estandar">Estándar</option>
+          <option value="video">Video podcast</option>
+          <option value="musical">Producción musical</option>
+        </select>
+      </label>
+    </div>
+    <div id="ser_rowEdicionVertical" hidden>
+      <label>
+        <input type="checkbox" id="ser_chkEdicionVertical"> Agregar edición de clips verticales ($18)
+      </label>
+    </div>
+    <div id="ser_lblError" role="alert" hidden style="color: #a00;"></div>
+    <br>
+    <button type="button" id="ser_btCancelar">Cancelar</button>
+    <button type="button" id="ser_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import cEstudio from "./dist/controllers/cEstudio.js";
+    import cServicio from "./dist/controllers/cServicio.js";
+
+    import vEstudioPlain from "./dist/views/vEstudioPlain.js";
+    import vServicioPlain from "./dist/views/vServicioPlain.js";
+
+    const vistaEstudio = new vEstudioPlain();
+    const vistaServicio = new vServicioPlain();
+
+    const controladorServicio = new cServicio(vistaServicio);
+    new cEstudio(vistaEstudio, controladorServicio);
+  </script>
+</body>
+
+</html>
