@@ -6,7 +6,6 @@
     <title>Alquiler de Equipos Fotográficos y Drones MVC</title>
 </head>
 <body>
-    <!-- SECCIÓN DE LA VISTA MAYOR -->
     <section id="body">
         <h2>Alquiler de Equipos Fotográficos y Drones</h2>
         <button id="body_btNuevoContrato" type="button">Nuevo Contrato</button>
@@ -17,7 +16,6 @@
         <div>Promedio de días de alquiler: <span id="body_lblPromedioDiasAlquiler">0.00 días</span></div>
     </section>
 
-    <!-- SECCIÓN DE LA VISTA MENOR (INICIA OCULTA CON hidden) -->
     <section id="contrato" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 360px;">
         <h5>Procesar Contrato de Alquiler</h5>
         <div>
@@ -53,18 +51,15 @@
         <button id="contrato_btAceptar" type="button">Aceptar</button>
     </section>
 
-    <!-- SCRIPT MODULAR DE ARRANQUE E INYECCIÓN DE DEPENDENCIAS -->
     <script type="module">
         import cModuloPrestamo from "./dist/controllers/cModuloPrestamo.js";
         import cContrato from "./dist/controllers/cContrato.js";
         import vModuloPrestamoPlain from "./dist/views/vModuloPrestamoPlain.js";
         import vContratoPlain from "./dist/views/vContratoPlain.js";
 
-        // 1. Instanciación de las Vistas concretas
         const vistaMayor = new vModuloPrestamoPlain();
         const vistaMenor = new vContratoPlain();
 
-        // 2. Inyección en los Controladores
         const controladorMenor = new cContrato(vistaMenor);
         new cModuloPrestamo(vistaMayor, controladorMenor);
     </script>

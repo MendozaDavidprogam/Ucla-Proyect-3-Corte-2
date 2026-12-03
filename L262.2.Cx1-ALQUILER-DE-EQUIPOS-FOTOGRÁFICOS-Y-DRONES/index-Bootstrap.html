@@ -11,7 +11,6 @@
 </head>
 <body class="bg-light">
     <div class="container py-4" style="max-width: 720px;">
-        <!-- SECCIÓN DE LA VISTA MAYOR -->
         <section id="body" class="card shadow-sm mb-4">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -51,7 +50,6 @@
             </div>
         </section>
 
-        <!-- SECCIÓN DE LA VISTA MENOR (INICIA OCULTA CON hidden) -->
         <section id="contrato" hidden class="card shadow-sm border-primary">
             <div class="card-body">
                 <h5 class="card-title mb-3">Procesar Contrato de Alquiler</h5>
@@ -120,18 +118,15 @@
         </section>
     </div>
 
-    <!-- SCRIPT MODULAR DE ARRANQUE E INYECCIÓN DE DEPENDENCIAS -->
     <script type="module">
         import cModuloPrestamo from "./dist/controllers/cModuloPrestamo.js";
         import cContrato from "./dist/controllers/cContrato.js";
         import vModuloPrestamoBootstrap from "./dist/views/vModuloPrestamoBootstrap.js";
         import vContratoBootstrap from "./dist/views/vContratoBootstrap.js";
 
-        // 1. Instanciación de las Vistas concretas
         const vistaMayor = new vModuloPrestamoBootstrap();
         const vistaMenor = new vContratoBootstrap();
 
-        // 2. Inyección en los Controladores
         const controladorMenor = new cContrato(vistaMenor);
         new cModuloPrestamo(vistaMayor, controladorMenor);
     </script>
