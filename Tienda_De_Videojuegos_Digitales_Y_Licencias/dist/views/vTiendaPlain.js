@@ -1,0 +1,28 @@
+export default class vTiendaPlain {
+    btNuevoItem;
+    lstItems;
+    lblTotalFacturado;
+    lblTotalBonos;
+    lblTotalNube;
+    constructor() {
+        this.btNuevoItem = document.getElementById("tienda_btNuevoItem");
+        this.lstItems = document.getElementById("tienda_lstItems");
+        this.lblTotalFacturado = document.getElementById("tienda_lblTotalFacturado");
+        this.lblTotalBonos = document.getElementById("tienda_lblTotalBonos");
+        this.lblTotalNube = document.getElementById("tienda_lblTotalNube");
+    }
+    onNuevoItem(callback) {
+        this.btNuevoItem.onclick = callback;
+    }
+    listarItem({ detalle }) {
+        const linea = document.createElement("div");
+        linea.textContent = detalle;
+        this.lstItems.appendChild(linea);
+    }
+    reportar({ totalFacturado, totalBonos, totalNube, }) {
+        this.lblTotalFacturado.textContent = `${totalFacturado.toFixed(2)}`;
+        this.lblTotalBonos.textContent = `${totalBonos.toFixed(2)}`;
+        this.lblTotalNube.textContent = `${totalNube.toFixed(1)}`;
+    }
+}
+//# sourceMappingURL=vTiendaPlain.js.map
