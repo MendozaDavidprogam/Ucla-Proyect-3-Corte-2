@@ -1,36 +1,47 @@
 import { iServicio } from "../interfaces/iServicio.js";
 
 export default class vServicioPlain implements iServicio {
-  private vista = document.getElementById("servicio") as HTMLElement;
-  private inNombreCliente = document.getElementById("ser_inNombreCliente") as HTMLInputElement;
-  private inHorasReservadas = document.getElementById("ser_inHorasReservadas") as HTMLInputElement;
-  private selTipoServicio = document.getElementById("ser_selTipoServicio") as HTMLSelectElement;
-  private chkEdicionVertical = document.getElementById("ser_chkEdicionVertical") as HTMLInputElement;
-  private rowEdicionVertical = document.getElementById("ser_rowEdicionVertical") as HTMLElement;
-  private lblError = document.getElementById("ser_lblError") as HTMLElement;
-  private btCancelar = document.getElementById("ser_btCancelar") as HTMLButtonElement;
-  private btAceptar = document.getElementById("ser_btAceptar") as HTMLButtonElement;
+  private vista: HTMLElement;
+  private inNombreCliente: HTMLInputElement;
+  private inHoraReservada: HTMLInputElement;
+  private selTipoServicio: HTMLSelectElement;
+  private chkEdicionVertical: HTMLInputElement;
+  private rowEdicionVertical: HTMLElement;
+  private btCancelar: HTMLButtonElement;
+  private btAceptar: HTMLButtonElement;
 
   constructor() {
+    this.vista = document.getElementById("servicio") as HTMLElement;
+    this.inNombreCliente = document.getElementById("ser_NombreCliente") as HTMLInputElement;
+    this.inHoraReservada = document.getElementById("ser_HoraReservada") as HTMLInputElement;
+    this.selTipoServicio = document.getElementById("ser_selTipo") as HTMLSelectElement;
+    this.chkEdicionVertical = document.getElementById("rep_chkEdicionVertical") as HTMLInputElement;
+    this.rowEdicionVertical = document.getElementById("rep_rowReciclaje") as HTMLElement;
+    this.btCancelar = document.getElementById("ser_btCancelar") as HTMLButtonElement;
+    this.btAceptar = document.getElementById("ser_btAceptar") as HTMLButtonElement;
+
     this.selTipoServicio.onchange = () => this.actualizarCampos();
   }
 
   private actualizarCampos(): void {
-    this.rowEdicionVertical.hidden = this.selTipoServicio.value !== "video";
+    if (this.selTipoServicio.value === "Grabacion") {
+      this.rowEdicionVertical.hidden = false;
+    } else {
+      this.rowEdicionVertical.hidden = true;
+    }
   }
 
   get nombreCliente(): string {
     return this.inNombreCliente.value.trim();
   }
-
-  get horasReservadas(): number {
-    return this.inHorasReservadas.valueAsNumber;
+  get horaReservada(): number {
+    return +this.inHoraReservada.value;
   }
 
   get tipoServicio(): string {
-    return this.selTipoServicio.value;
+    return this.selTipoServicio.value.trim();
   }
-
+  
   get edicionVertical(): boolean {
     return this.chkEdicionVertical.checked;
   }
@@ -43,23 +54,18 @@ export default class vServicioPlain implements iServicio {
     this.btCancelar.onclick = callback;
   }
 
-  reportarError(mensaje: string): void {
-    this.lblError.textContent = mensaje;
-    this.lblError.hidden = false;
-  }
-
   mostrar(): void {
+    if (this.vista === null) return;
     this.inNombreCliente.value = "";
-    this.inHorasReservadas.value = "";
-    this.selTipoServicio.value = "estandar";
+    this.inHoraReservada.value = "";
+    this.selTipoServicio.value = "Estandar";
     this.chkEdicionVertical.checked = false;
-    this.lblError.textContent = "";
-    this.lblError.hidden = true;
     this.actualizarCampos();
     this.vista.hidden = false;
   }
 
   ocultar(): void {
+    if (this.vista === null) return;
     this.vista.hidden = true;
   }
 }

@@ -9,52 +9,91 @@
 </head>
 
 <body>
-
-  <div id="app-bootstrap" class="container mt-5">
-    <h2>Estudio de Podcast y Grabación Multimedia (Bootstrap)</h2>
-    <button type="button" class="btn btn-primary" id="body_btNuevoServicio">Nuevo Servicio</button>
-    <hr>
-    <div id="body_lstServicios" class="list-group mb-3"></div>
-    <div class="alert alert-info">
-      <div>Ingreso total del estudio: $<span id="body_lblIngresoTotal" class="fw-bold">0.00</span></div>
-      <div>Promedio de horas reservadas: <span id="body_lblPromedioHoras" class="fw-bold">0.00</span> h</div>
-      <div>Cliente con mayor volumen de datos: <span id="body_lblClienteMaxDato" class="fw-bold">—</span></div>
+  <main id="body" class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div>
+        <h1 class="h2 mb-1">Estudio de podcast y grabación multimedia</h1>
+        <p class="text-body-secondary mb-0">Registro y resumen de servicios</p>
+      </div> 
+      <br>
+      <button type="button" class="btn btn-primary" id="body_btNuevoServicio">
+        Nuevo servicio
+      </button>
     </div>
-  </div>
 
-  <div class="modal fade" id="servicio" tabindex="-1" aria-hidden="true">
+    <section class="card mb-4" aria-labelledby="servicios-title">
+      <div class="card-header fw-semibold" id="servicios-title">Servicios procesados</div>
+      <div class="list-group list-group-flush" id="body_listaServicio">
+        <div class="list-group-item fw-semibold bg-body-tertiary">
+          <div class="row g-0">
+            <div class="col-4">Cliente</div>
+            <div class="col-4">Total</div>
+            <div class="col-4">Datos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="resumen-title">
+      <div class="card-header fw-semibold" id="resumen-title">Resumen del estudio</div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-8">Ingreso total del estudio</dt>
+          <dd class="col-sm-4 text-sm-end fw-bold text-success" id="body_lblIngresoTotalEstudio">$0.00</dd>
+
+          <dt class="col-sm-8">Promedio de horas reservadas</dt>
+          <dd class="col-sm-4 text-sm-end fw-bold text-info" id="body_lblPromedioHoraReservada">0.00</dd>
+
+          <dt class="col-sm-8">Cliente con mayor volumen de datos</dt>
+          <dd class="col-sm-4 text-sm-end fw-bold text-warning mb-0" id="body_lblNombreClienteMaxDato">—</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="servicio" tabindex="-1" aria-labelledby="servicio-title" aria-hidden="true"
+    data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Registrar Servicio</h5>
+          <h2 class="modal-title fs-5" id="servicio-title">Registro de servicio</h2>
         </div>
         <div class="modal-body">
-          <label class="form-label" for="ser_inNombreCliente">Nombre del cliente:</label>
-          <input type="text" class="form-control" id="ser_inNombreCliente" placeholder="Ej.: María">
-          <label class="form-label mt-2" for="ser_inHorasReservadas">Horas reservadas:</label>
-          <input type="number" class="form-control" id="ser_inHorasReservadas" min="0.1" step="any" placeholder="Ej.: 2">
-          <label class="form-label mt-2" for="ser_selTipoServicio">Tipo de servicio:</label>
-          <select class="form-select" id="ser_selTipoServicio">
-            <option value="estandar">Estándar</option>
-            <option value="video">Video podcast</option>
-            <option value="musical">Producción musical</option>
-          </select>
-          <div class="form-check mt-3" id="ser_rowEdicionVertical" hidden>
-            <input class="form-check-input" type="checkbox" id="ser_chkEdicionVertical">
-            <label class="form-check-label" for="ser_chkEdicionVertical">Agregar edición de clips verticales ($18)</label>
+          <div class="mb-3">
+            <label class="form-label" for="ser_NombreCliente">Nombre del cliente</label>
+            <input type="text" class="form-control" id="ser_NombreCliente" placeholder="Ej.: María">
           </div>
-          <div class="alert alert-danger mt-3 mb-0" id="ser_lblError" role="alert" hidden></div>
+
+          <div class="mb-3">
+            <label class="form-label" for="ser_HoraReservada">Horas reservadas</label>
+            <input type="number" class="form-control" id="ser_HoraReservada" min="0" step="1" placeholder="Ej.: 1">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="ser_selTipo">Tipo de servicio</label>
+            <select class="form-select" id="ser_selTipo">
+              <option value="Estandar">Servicio estándar</option>
+              <option value="Grabacion">Grabación de video podcast</option>
+              <option value="Musical">Producción musical</option>
+            </select>
+          </div>
+
+          <div class="form-check" id="rep_rowReciclaje" hidden>
+            <input class="form-check-input" type="checkbox" id="rep_chkEdicionVertical">
+            <label class="form-check-label" for="rep_chkEdicionVertical">
+              Edición de clips verticales (+$18)
+            </label>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" id="ser_btCancelar">Cancelar</button>
-          <button type="button" class="btn btn-success" id="ser_btAceptar">Aceptar</button>
+          <button type="button" class="btn btn-success" id="ser_btAceptar">Registrar servicio</button>
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
   <script type="module">
     import cEstudio from "./dist/controllers/cEstudio.js";
     import cServicio from "./dist/controllers/cServicio.js";

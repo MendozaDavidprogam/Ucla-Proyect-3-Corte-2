@@ -1,11 +1,11 @@
-export class mServicio {
+export default class Servicio {
     _nombreCliente;
     _horaReservada;
     _tipoServicio;
-    constructor({ nombreCliente, horaReservada, tipoServicio, }) {
-        this._nombreCliente = nombreCliente.trim();
-        this._horaReservada = +horaReservada;
-        this._tipoServicio = tipoServicio.trim();
+    constructor({ nombreCliente, cliente, horaReservada, horas, tipoServicio, }) {
+        this._nombreCliente = (nombreCliente ?? cliente ?? "").trim();
+        this._horaReservada = +(horaReservada ?? horas ?? 0);
+        this._tipoServicio = (tipoServicio ?? "Estandar").trim();
     }
     set nombreCliente(nc) {
         this._nombreCliente = nc.trim();
@@ -24,6 +24,15 @@ export class mServicio {
     }
     get tipoServicio() {
         return this._tipoServicio;
+    }
+    montoTotal() {
+        return this.horaReservada * 12;
+    }
+    servicio() {
+        return "Estandar";
+    }
+    respaldoTemporal() {
+        return this.horaReservada * 2;
     }
 }
 //# sourceMappingURL=mServicio.js.map

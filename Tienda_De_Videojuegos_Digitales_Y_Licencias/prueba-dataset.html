@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prueba del dataset - Tienda de Videojuegos - Bootstrap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+  <div class="container py-4" style="max-width: 720px;">
+    <section id="prueba" class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h4 mb-0">Prueba del dataset: Tienda de Videojuegos</h2>
+        </div>
+
+        <hr />
+
+        <div class="mb-3">
+          <div class="fw-semibold mb-1">Ítems procesados:</div>
+          <div id="prueba_lstItems" class="small text-secondary"></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-sm-4">
+            <div class="p-3 bg-body-tertiary rounded border">
+              <div class="text-muted small">Total facturado en tienda</div>
+              <div class="fs-5 fw-bold">$<span id="prueba_lblTotalFacturado">0.00</span></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-body-tertiary rounded border">
+              <div class="text-muted small">Total en créditos de bono otorgados</div>
+              <div class="fs-5 fw-bold">$<span id="prueba_lblTotalBonos">0.00</span></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-body-tertiary rounded border">
+              <div class="text-muted small">Espacio total reservado en la nube</div>
+              <div class="fs-5 fw-bold"><span id="prueba_lblTotalNube">0.0</span> GB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Al importar el módulo se ejecuta el bloque del profesor (5 ítems + tienda) y se obtienen sus 8 líneas -->
+  <script type="module">
+    import { lineas } from "./dist/pruebaDataset.js";
+
+    // Líneas 0-4: los 5 ítems | línea 5: facturado | línea 6: bonos | línea 7: nube
+    const lstItems = document.getElementById("prueba_lstItems");
+    lineas.slice(0, 5).forEach((detalle) => {
+      const linea = document.createElement("div");
+      linea.className = "py-1 border-bottom";
+      linea.textContent = detalle;
+      lstItems.appendChild(linea);
+    });
+
+    const valor = (linea) => linea.split(": ")[1];
+    document.getElementById("prueba_lblTotalFacturado").textContent = valor(lineas[5]).replace("$", "");
+    document.getElementById("prueba_lblTotalBonos").textContent = valor(lineas[6]).replace("$", "");
+    document.getElementById("prueba_lblTotalNube").textContent = valor(lineas[7]).replace(" GB", "");
+  </script>
+</body>
+
+</html>

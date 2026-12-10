@@ -1,25 +1,35 @@
-import { mServicio } from "./mServicio.js";
+import  mServicio  from "./mServicio.js";
 
 export class mProduccionMusical extends mServicio {
 
     constructor({
         nombreCliente,
+        cliente,
         horaReservada,
+        horas,
         tipoServicio,
     }: {
-        nombreCliente: string;
-        horaReservada: number;
-        tipoServicio: string;
+        nombreCliente?: string;
+        cliente?: string;
+        horaReservada?: number;
+        horas?: number;
+        tipoServicio?: string;
     }) {
-        super({ nombreCliente, horaReservada, tipoServicio });
+        super({
+            nombreCliente: nombreCliente ?? cliente,
+            horaReservada: horaReservada ?? horas,
+            tipoServicio: tipoServicio ?? "Musical",
+        });
+    }
+    descuento(): number {
+        if (this.horaReservada > 3){
+            return ((super.montoTotal() + this.horaReservada * 5) * 0.10);
+        }
+        return 0;
     }
 
     override montoTotal(): number {
-        const total = (this.horaReservada * 12) + (this.horaReservada * 5);
-        if (this.horaReservada > 3) {
-            return total - (total * 0.10);
-        }
-        else { return total; }
+        return super.montoTotal() + (this.horaReservada * 5) - this.descuento();
     }
     override servicio(): string {
         return "Musical";

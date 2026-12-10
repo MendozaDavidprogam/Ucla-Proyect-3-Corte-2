@@ -1,21 +1,31 @@
-import { mServicio } from "./mServicio.js";
+import mServicio  from "./mServicio.js";
 
 export class mGrabacionVideo extends mServicio {
   private _edicionVertical: boolean;
 
   constructor({
     nombreCliente,
+    cliente,
     horaReservada,
+    horas,
     tipoServicio,
-    edicionVertical
+    edicionVertical,
+    clipsRedes
   }: {
-    nombreCliente: string;
-    horaReservada: number;
-    tipoServicio: string;
-    edicionVertical:boolean
+    nombreCliente?: string;
+    cliente?: string;
+    horaReservada?: number;
+    horas?: number;
+    tipoServicio?: string;
+    edicionVertical?: boolean;
+    clipsRedes?: boolean;
   }){
-    super({ nombreCliente, horaReservada, tipoServicio });
-    this._edicionVertical = edicionVertical
+    super({
+      nombreCliente: nombreCliente ?? cliente,
+      horaReservada: horaReservada ?? horas,
+      tipoServicio: tipoServicio ?? "Grabacion",
+    });
+    this._edicionVertical = edicionVertical ?? clipsRedes ?? false
     
   } 
 
@@ -34,13 +44,13 @@ export class mGrabacionVideo extends mServicio {
   }
 
   override montoTotal(): number {
-    return (this.horaReservada*12) + (this.horaReservada*8) + this.montoFijo()
+    return super.montoTotal() + (this.horaReservada * 8) + this.montoFijo()
   }
   override servicio(): string {
     return "Video Podcast";
   }
   override respaldoTemporal(): number {
-    return this.horaReservada* 15;
+    return this.horaReservada * 15;
   }
 
 }  

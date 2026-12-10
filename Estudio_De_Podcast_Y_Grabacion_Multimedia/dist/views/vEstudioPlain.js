@@ -1,19 +1,42 @@
-export default class vEstudioPlain {
-    btNuevoServicio = document.getElementById("body_btNuevoServicio");
-    lstServicios = document.getElementById("body_lstServicios");
-    lblIngresoTotal = document.getElementById("body_lblIngresoTotal");
-    lblPromedioHoras = document.getElementById("body_lblPromedioHoras");
-    lblClienteMaxDato = document.getElementById("body_lblClienteMaxDato");
-    onNuevoServicio(callback) {
-        this.btNuevoServicio.onclick = callback;
+export default class vEstudio {
+    vista;
+    btNuevaServicio;
+    listaServicio;
+    lblIngresoTotalEstudio;
+    lblPromedioHoraReservada;
+    lblAuxNombreClienteMaxDato;
+    constructor() {
+        this.vista = document.getElementById("body");
+        this.btNuevaServicio = document.getElementById("body_btNuevoServicio");
+        this.listaServicio = document.getElementById("body_listaServicio");
+        this.lblIngresoTotalEstudio = document.getElementById("body_lblIngresoTotalEstudio");
+        this.lblPromedioHoraReservada = document.getElementById("body_lblPromedioHoraReservada");
+        this.lblAuxNombreClienteMaxDato = document.getElementById("body_lblNombreClienteMaxDato");
     }
-    reportar({ nombreCliente, monto, datosGB, ingresoTotal, promedioHoras, nombreClienteMaxDato, }) {
-        const linea = document.createElement("div");
-        linea.textContent = `${nombreCliente} -> Total: $${monto.toFixed(2)} | Datos: ${+datosGB.toFixed(2)} GB`;
-        this.lstServicios.appendChild(linea);
-        this.lblIngresoTotal.textContent = ingresoTotal.toFixed(2);
-        this.lblPromedioHoras.textContent = promedioHoras.toFixed(2);
-        this.lblClienteMaxDato.textContent = nombreClienteMaxDato || "—";
+    onNuevaOrden(callback) {
+        this.btNuevaServicio.onclick = callback;
+    }
+    reportar({ promedioHoraReservada, ingresoTotalEstudio, auxNombreClienteMaxDato, }) {
+        // Actualizar resumen
+        this.lblIngresoTotalEstudio.innerHTML = `$${ingresoTotalEstudio.toFixed(2)}`;
+        this.lblPromedioHoraReservada.innerHTML = `${promedioHoraReservada.toFixed(2)}h`;
+        this.lblAuxNombreClienteMaxDato.innerHTML = auxNombreClienteMaxDato;
+    }
+    reportarServicio({ nombreCliente, datoTemporal, montoTotal }) {
+        // Agregar línea de orden procesada
+        const item = document.createElement("div");
+        item.innerHTML = `<strong>Cliente:</strong> ${nombreCliente} -->  <strong>Total:</strong> $${montoTotal.toFixed(2)} |  <strong>Datos:</strong> ${datoTemporal} GB >`;
+        this.listaServicio.appendChild(item);
+    }
+    mostrar() {
+        if (this.vista === null)
+            return;
+        this.vista.hidden = false;
+    }
+    ocultar() {
+        if (this.vista === null)
+            return;
+        this.vista.hidden = true;
     }
 }
 //# sourceMappingURL=vEstudioPlain.js.map

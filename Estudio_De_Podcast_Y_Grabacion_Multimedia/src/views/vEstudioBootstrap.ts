@@ -1,31 +1,66 @@
 import { iEstudio } from "../interfaces/iEstudio.js";
 
 export default class vEstudioBootstrap implements iEstudio {
-  private btNuevoServicio = document.getElementById("body_btNuevoServicio") as HTMLButtonElement;
-  private lstServicios = document.getElementById("body_lstServicios") as HTMLElement;
-  private lblIngresoTotal = document.getElementById("body_lblIngresoTotal") as HTMLElement;
-  private lblPromedioHoras = document.getElementById("body_lblPromedioHoras") as HTMLElement;
-  private lblClienteMaxDato = document.getElementById("body_lblClienteMaxDato") as HTMLElement;
+  private btNuevoServicio: HTMLButtonElement;
+  private listaServicio: HTMLElement;
+  private lblIngresoTotalEstudio: HTMLElement;
+  private lblPromedioHoraReservada: HTMLElement;
+  private lblNombreClienteMaxDato: HTMLElement;
 
-  onNuevoServicio(callback: () => void): void {
+  constructor() {
+    this.btNuevoServicio = document.getElementById("body_btNuevoServicio") as HTMLButtonElement;
+    this.listaServicio = document.getElementById("body_listaServicio") as HTMLElement;
+    this.lblIngresoTotalEstudio = document.getElementById("body_lblIngresoTotalEstudio") as HTMLElement;
+    this.lblPromedioHoraReservada = document.getElementById("body_lblPromedioHoraReservada") as HTMLElement;
+    this.lblNombreClienteMaxDato = document.getElementById("body_lblNombreClienteMaxDato") as HTMLElement;
+  }
+
+  onNuevaOrden(callback: () => void): void {
     this.btNuevoServicio.onclick = callback;
   }
 
   reportar({
-    nombreCliente,
-    monto,
-    datosGB,
-    ingresoTotal,
-    promedioHoras,
-    nombreClienteMaxDato,
-  }: Parameters<iEstudio["reportar"]>[0]): void {
-    const linea = document.createElement("div");
-    linea.className = "list-group-item";
-    linea.textContent = `${nombreCliente} -> Total: $${monto.toFixed(2)} | Datos: ${+datosGB.toFixed(2)} GB`;
-    this.lstServicios.appendChild(linea);
+    promedioHoraReservada,
+    ingresoTotalEstudio,
+    auxNombreClienteMaxDato,
+  }: {
 
-    this.lblIngresoTotal.textContent = ingresoTotal.toFixed(2);
-    this.lblPromedioHoras.textContent = promedioHoras.toFixed(2);
-    this.lblClienteMaxDato.textContent = nombreClienteMaxDato || "—";
+    promedioHoraReservada: number;
+    ingresoTotalEstudio: number;
+    auxNombreClienteMaxDato: string;
+  }): void {
+    this.lblIngresoTotalEstudio.textContent = `$${ingresoTotalEstudio.toFixed(2)}`;
+    this.lblPromedioHoraReservada.textContent = promedioHoraReservada.toFixed(2);
+    this.lblNombreClienteMaxDato.textContent = auxNombreClienteMaxDato;
+  }
+  reportarServicio({
+    nombreCliente,
+    datoTemporal,
+    montoTotal }: {
+      nombreCliente: string;
+      datoTemporal: number;
+      montoTotal: number;
+    }) {
+    const item = document.createElement("div");
+    item.className = "list-group-item";
+
+    const fila = document.createElement("div");
+    fila.className = "row g-0 align-items-center";
+
+    const nombre = document.createElement("div");
+    nombre.className = "col-4";
+    nombre.textContent = nombreCliente;
+
+    const monto = document.createElement("div");
+    monto.className = "col-4";
+    monto.textContent = `$${montoTotal.toFixed(2)}`;
+
+    const respaldoTemporal = document.createElement("div");
+    respaldoTemporal.className = "col-4";
+    respaldoTemporal.textContent = `${datoTemporal} GB`;
+
+    fila.append(nombre, monto, respaldoTemporal);
+    item.appendChild(fila);
+    this.listaServicio.appendChild(item);
   }
 }

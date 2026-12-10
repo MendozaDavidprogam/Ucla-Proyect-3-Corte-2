@@ -1,11 +1,13 @@
 export interface iEstudio {
-  onNuevoServicio(callback: () => void): void;
-  reportar(datos: {
+  onNuevaOrden(callback: () => void): void;
+  reportarServicio(reporteServicio: {
     nombreCliente: string;
-    monto: number;
-    datosGB: number;
-    ingresoTotal: number;
-    promedioHoras: number;
-    nombreClienteMaxDato: string;
+    datoTemporal: number;
+    montoTotal: number;
+  }): void;
+  reportar(reporteGerencial: {
+    promedioHoraReservada: number;
+    ingresoTotalEstudio: number;
+    auxNombreClienteMaxDato: string;
   }): void;
 }

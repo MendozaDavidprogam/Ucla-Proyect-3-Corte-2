@@ -1,20 +1,24 @@
-export abstract class mServicio {
+export default class Servicio {
   protected _nombreCliente: string;
   protected _horaReservada: number;
   protected _tipoServicio: string;
 
   constructor({
     nombreCliente,
+    cliente,
     horaReservada,
+    horas,
     tipoServicio,
   }: {
-    nombreCliente: string;
-    horaReservada: number;
-    tipoServicio: string;
+    nombreCliente?: string;
+    cliente?: string;
+    horaReservada?: number;
+    horas?: number;
+    tipoServicio?: string;
   }) {
-    this._nombreCliente = nombreCliente.trim();
-    this._horaReservada = +horaReservada;
-    this._tipoServicio = tipoServicio.trim();
+    this._nombreCliente = (nombreCliente ?? cliente ?? "").trim();
+    this._horaReservada = +(horaReservada ?? horas ?? 0);
+    this._tipoServicio = (tipoServicio ?? "Estandar").trim();
   }
 
   set nombreCliente(nc: string) {
@@ -40,7 +44,13 @@ export abstract class mServicio {
   get tipoServicio(): string {
     return this._tipoServicio;
   }
-  abstract montoTotal(): number;
-  abstract servicio():string;
-  abstract respaldoTemporal():number;
+  montoTotal(): number {
+    return this.horaReservada * 12
+  }
+  servicio(): string {
+    return "Estandar";
+  }
+  respaldoTemporal(): number {
+    return this.horaReservada*2
+  }
 }

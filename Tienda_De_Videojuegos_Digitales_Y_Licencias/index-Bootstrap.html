@@ -4,56 +4,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tienda de Videojuegos Digitales - Bootstrap</title>
+  <title>Tienda de Videojuegos Digitales y Licencias MVC - Bootstrap</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    #tienda_lstItems .list-group-item {
+      padding: .25rem 0;
+      background: transparent;
+      color: inherit;
+      border: 0;
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+  </style>
 </head>
 
-<body>
+<body class="bg-light">
+  <div class="container py-4" style="max-width: 720px;">
+    <section id="tienda" class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h4 mb-0">Tienda de Videojuegos Digitales y Licencias</h2>
+          <button id="tienda_btNuevoItem" type="button" class="btn btn-primary">
+            Nuevo Ítem
+          </button>
+        </div>
 
-  <div id="app-bootstrap" class="container mt-5">
-    <h2>Tienda de Videojuegos Digitales y Licencias (Bootstrap)</h2>
-    <button type="button" class="btn btn-primary" id="tienda_btNuevoItem">Nuevo Ítem</button>
-    <hr>
-    <div id="tienda_lstItems" class="list-group mb-3"></div>
-    <div class="alert alert-info">
-      <div>Total facturado en tienda: $<span id="tienda_lblTotalFacturado" class="fw-bold">0.00</span></div>
-      <div>Total en créditos de bono otorgados: $<span id="tienda_lblTotalBonos" class="fw-bold">0.00</span></div>
-      <div>Espacio total reservado en la nube: <span id="tienda_lblTotalNube" class="fw-bold">0.0</span> GB</div>
-    </div>
+        <hr />
+
+        <div class="mb-3">
+          <div class="fw-semibold mb-1">Ítems procesados:</div>
+          <div id="tienda_lstItems" class="small text-secondary"></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-sm-4">
+            <div class="p-3 bg-body-tertiary rounded border">
+              <div class="text-muted small">Total facturado en tienda</div>
+              <div class="fs-5 fw-bold">$<span id="tienda_lblTotalFacturado">0.00</span></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-body-tertiary rounded border">
+              <div class="text-muted small">Total en créditos de bono otorgados</div>
+              <div class="fs-5 fw-bold">$<span id="tienda_lblTotalBonos">0.00</span></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-body-tertiary rounded border">
+              <div class="text-muted small">Espacio total reservado en la nube</div>
+              <div class="fs-5 fw-bold"><span id="tienda_lblTotalNube">0.0</span> GB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div class="modal fade" id="item" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Registrar Ítem</h5>
-        </div>
+      <div class="modal-content shadow-sm border-primary">
         <div class="modal-body">
-          <label class="form-label" for="item_inId">ID:</label>
-          <input type="text" class="form-control" id="item_inId" placeholder="Ej: G01">
-          <label class="form-label mt-2" for="item_inNombre">Nombre:</label>
-          <input type="text" class="form-control" id="item_inNombre" placeholder="Ej: Elden Shadow">
-          <label class="form-label mt-2" for="item_inPrecioBase">Precio base ($):</label>
-          <input type="number" class="form-control" id="item_inPrecioBase" min="0" step="0.01" placeholder="Ej: 50">
-          <label class="form-label mt-2" for="item_selTipo">Tipo:</label>
-          <select class="form-select" id="item_selTipo">
-            <option value="juego">Juego / DLC</option>
-            <option value="monedas">Monedas virtuales</option>
-          </select>
+          <h5 class="card-title mb-3">Procesar Ítem de la Tienda</h5>
+
+          <div class="mb-3">
+            <label for="item_inId" class="form-label">ID del ítem</label>
+            <input type="text" id="item_inId" class="form-control" placeholder="Ej: G01" />
+          </div>
+
+          <div class="mb-3">
+            <label for="item_inNombre" class="form-label">Nombre</label>
+            <input type="text" id="item_inNombre" class="form-control" placeholder="Ej: Elden Shadow" />
+          </div>
+
+          <div class="mb-3">
+            <label for="item_inPrecioBase" class="form-label">Precio base ($)</label>
+            <input type="number" id="item_inPrecioBase" class="form-control" min="0" step="0.01" placeholder="Ej: 50" />
+          </div>
+
+          <div class="mb-3">
+            <label for="item_selTipo" class="form-label">Tipo de ítem</label>
+            <select id="item_selTipo" class="form-select">
+              <option value="juego">Juego / DLC</option>
+              <option value="monedas">Monedas virtuales</option>
+            </select>
+          </div>
+
           <div id="item_rowJuego">
-            <div class="form-check mt-3">
-              <input class="form-check-input" type="checkbox" id="item_chkGamePass">
-              <label class="form-check-label" for="item_chkGamePass">Suscripción GamePass activa (-20%)</label>
+            <div class="mb-3 form-check">
+              <input type="checkbox" id="item_chkGamePass" class="form-check-input" />
+              <label for="item_chkGamePass" class="form-check-label">
+                Suscripción GamePass activa (-20%)
+              </label>
             </div>
-            <div class="form-check mt-3">
-              <input class="form-check-input" type="checkbox" id="item_chkEdicionDeluxe">
-              <label class="form-check-label" for="item_chkEdicionDeluxe">Incluye DLC / edición deluxe (+15 GB)</label>
+            <div class="mb-3 form-check">
+              <input type="checkbox" id="item_chkEdicionDeluxe" class="form-check-input" />
+              <label for="item_chkEdicionDeluxe" class="form-check-label">
+                Incluye DLC / edición deluxe (+15 GB)
+              </label>
             </div>
           </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="item_btCancelar">Cancelar</button>
-          <button type="button" class="btn btn-success" id="item_btAceptar">Aceptar</button>
+
+          <div class="d-flex justify-content-end gap-2">
+            <button id="item_btCancelar" type="button" class="btn btn-outline-secondary">
+              Cancelar
+            </button>
+            <button id="item_btAceptar" type="button" class="btn btn-success">
+              Aceptar
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -64,15 +121,14 @@
   <script type="module">
     import cTienda from "./dist/controllers/cTienda.js";
     import cItem from "./dist/controllers/cItem.js";
-
     import vTiendaBootstrap from "./dist/views/vTiendaBootstrap.js";
     import vItemBootstrap from "./dist/views/vItemBootstrap.js";
 
-    const vistaTienda = new vTiendaBootstrap();
-    const vistaItem = new vItemBootstrap();
+    const vistaMayor = new vTiendaBootstrap();
+    const vistaMenor = new vItemBootstrap();
 
-    const controladorItem = new cItem(vistaItem);
-    new cTienda(vistaTienda, controladorItem);
+    const controladorMenor = new cItem(vistaMenor);
+    new cTienda(vistaMayor, controladorMenor);
   </script>
 </body>
 

@@ -1,5 +1,4 @@
-
-import { mServicio } from "./mServicio.js";
+import mServicio  from "./mServicio.js";
 export default class mEstudio {
   private acMontoTotal: number = 0;
   private acHoraReservada: number = 0;
@@ -18,6 +17,10 @@ export default class mEstudio {
       this.maxDato= s.respaldoTemporal();
       this.auxNombreCliente = s.nombreCliente;
     }
+  }
+
+  procesarReserva(s: mServicio): void {
+    this.procesarServicio(s);
   }
 
   get ingresoTotalEstudio(): number {

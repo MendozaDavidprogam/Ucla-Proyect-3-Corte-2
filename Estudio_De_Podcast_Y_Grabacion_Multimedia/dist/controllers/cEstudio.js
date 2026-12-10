@@ -1,26 +1,28 @@
 import mEstudio from "../models/mEstudio.js";
 export default class cEstudio {
-    vista;
-    controladorServicio;
-    estudio = new mEstudio();
-    constructor(vista, controladorServicio) {
-        this.vista = vista;
-        this.controladorServicio = controladorServicio;
-        this.vista.onNuevoServicio(() => this.procesarServicio());
+    mEstudio = new mEstudio();
+    vEstudio;
+    cServicio;
+    constructor(vistaEstudio, controladorServicio) {
+        this.vEstudio = vistaEstudio;
+        this.cServicio = controladorServicio;
+        this.vEstudio.onNuevaOrden(() => this.procesar1Orden());
     }
-    procesarServicio() {
-        this.controladorServicio.solicitarServicio((servicio) => {
-            if (servicio === null)
-                return;
-            this.estudio.procesarServicio(servicio);
-            this.vista.reportar({
-                nombreCliente: servicio.nombreCliente,
-                monto: servicio.montoTotal(),
-                datosGB: servicio.respaldoTemporal(),
-                ingresoTotal: this.estudio.ingresoTotalEstudio,
-                promedioHoras: this.estudio.promedioHoraReservada,
-                nombreClienteMaxDato: this.estudio.nombreClienteMaxDato,
-            });
+    procesar1Orden() {
+        this.cServicio.solicitarReparacion((servicio) => {
+            if (servicio !== null) {
+                this.mEstudio.procesarServicio(servicio);
+                this.vEstudio.reportarServicio({
+                    nombreCliente: servicio.nombreCliente,
+                    montoTotal: servicio.montoTotal(),
+                    datoTemporal: servicio.respaldoTemporal(),
+                });
+                this.vEstudio.reportar({
+                    ingresoTotalEstudio: this.mEstudio.ingresoTotalEstudio,
+                    promedioHoraReservada: this.mEstudio.promedioHoraReservada,
+                    auxNombreClienteMaxDato: this.mEstudio.nombreClienteMaxDato
+                });
+            }
         });
     }
 }

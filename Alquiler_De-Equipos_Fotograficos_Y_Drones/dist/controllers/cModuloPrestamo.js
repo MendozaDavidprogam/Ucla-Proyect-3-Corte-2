@@ -1,27 +1,44 @@
-import mModuloPrestamo from "../models/mModuloPrestamo.js";
+import { mColectivoAudiovisual } from "../models/mColectivoAudiovisual.js";
+import { mAccesorioEstandar } from "../models/mAccesorioEstandar.js";
+import { mCamara } from "../models/mCamara.js";
+import { mDron } from "../models/mDron.js";
 export default class cModuloPrestamo {
-    mModuloPrestamo = new mModuloPrestamo();
-    vModuloPrestamo;
-    cContrato;
+    modelo = new mColectivoAudiovisual();
+    vistaMayor;
+    controladorMenor;
     constructor(vistaMayor, controladorMenor) {
-        this.vModuloPrestamo = vistaMayor;
-        this.cContrato = controladorMenor;
-        this.vModuloPrestamo.onNuevoContrato(() => this.procesar1Contrato());
+        this.vistaMayor = vistaMayor;
+        this.controladorMenor = controladorMenor;
+        this.vistaMayor.onNuevoContrato(() => this.procesar1Contrato());
+        this.precargarDatos();
+    }
+    precargarDatos() {
+        const contratos = [
+            new mAccesorioEstandar("EQ10", 3),
+            new mCamara("EQ11", 2, false),
+            new mDron("EQ12", 2, true),
+            new mCamara("EQ13", 3, true),
+            new mDron("EQ14", 2, false),
+        ];
+        contratos.forEach((contrato) => this.procesarContrato(contrato));
     }
     procesar1Contrato() {
-        this.cContrato.solicitarContrato((contrato) => {
+        this.controladorMenor.solicitarContrato((contrato) => {
             if (contrato !== null) {
-                const alquiler = contrato.montoAlquiler();
-                const deposito = contrato.depositoGarantia();
-                const detalleContrato = `${contrato.codigo} -> Alquiler: $${alquiler.toFixed(2)} | Depósito: $${deposito.toFixed(2)}`;
-                this.mModuloPrestamo.procesarContrato(contrato);
-                this.vModuloPrestamo.reportar({
-                    detalleContrato,
-                    totalIngresoAlquiler: this.mModuloPrestamo.totalIngresoAlquiler(),
-                    totalDepositosGarantia: this.mModuloPrestamo.totalDepositosGarantia(),
-                    promedioDiasAlquiler: this.mModuloPrestamo.promedioDiasAlquiler(),
-                });
+                this.procesarContrato(contrato);
             }
+        });
+    }
+    procesarContrato(contrato) {
+        const alquiler = contrato.montoAlquiler();
+        const deposito = contrato.depositoGarantia();
+        const detalleContrato = `${contrato.codigo} -> Alquiler: $${alquiler.toFixed(2)} | Depósito: $${deposito.toFixed(2)}`;
+        this.modelo.procesarContrato(contrato);
+        this.vistaMayor.reportar({
+            detalleContrato,
+            totalIngresoAlquiler: this.modelo.totalIngresoAlquiler(),
+            totalDepositosGarantia: this.modelo.totalDepositosGarantia(),
+            promedioDiasAlquiler: this.modelo.promedioDiasAlquiler(),
         });
     }
 }

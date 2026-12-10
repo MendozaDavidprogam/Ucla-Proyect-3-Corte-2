@@ -1,43 +1,44 @@
 import { iServicio } from "../interfaces/iServicio.js";
 
-declare const bootstrap: {
-  Modal: new (
-    elemento: HTMLElement,
-    opciones?: { backdrop?: boolean | "static"; keyboard?: boolean },
-  ) => { show(): void; hide(): void };
-};
+declare var bootstrap: any;
 
 export default class vServicioBootstrap implements iServicio {
-  private inNombreCliente = document.getElementById("ser_inNombreCliente") as HTMLInputElement;
-  private inHorasReservadas = document.getElementById("ser_inHorasReservadas") as HTMLInputElement;
-  private selTipoServicio = document.getElementById("ser_selTipoServicio") as HTMLSelectElement;
-  private chkEdicionVertical = document.getElementById("ser_chkEdicionVertical") as HTMLInputElement;
-  private rowEdicionVertical = document.getElementById("ser_rowEdicionVertical") as HTMLElement;
-  private lblError = document.getElementById("ser_lblError") as HTMLElement;
-  private btCancelar = document.getElementById("ser_btCancelar") as HTMLButtonElement;
-  private btAceptar = document.getElementById("ser_btAceptar") as HTMLButtonElement;
-  private modal: InstanceType<typeof bootstrap.Modal>;
+  private inNombreCliente: HTMLInputElement;
+  private inHoraReservada: HTMLInputElement;
+  private selTipoServicio: HTMLSelectElement;
+  private chkEdicionVertical: HTMLInputElement;
+  private rowEdicionVertical: HTMLElement;
+  private btCancelar: HTMLButtonElement;
+  private btAceptar: HTMLButtonElement;
+  private modal: any;
 
   constructor() {
-    const elementoModal = document.getElementById("servicio") as HTMLElement;
-    this.modal = new bootstrap.Modal(elementoModal, { backdrop: "static", keyboard: false });
+    this.inNombreCliente = document.getElementById("ser_NombreCliente") as HTMLInputElement;
+    this.inHoraReservada = document.getElementById("ser_HoraReservada") as HTMLInputElement;
+    this.selTipoServicio = document.getElementById("ser_selTipo") as HTMLSelectElement;
+    this.chkEdicionVertical = document.getElementById("rep_chkEdicionVertical") as HTMLInputElement;
+    this.rowEdicionVertical = document.getElementById("rep_rowReciclaje") as HTMLElement;
+    this.btCancelar = document.getElementById("ser_btCancelar") as HTMLButtonElement;
+    this.btAceptar = document.getElementById("ser_btAceptar") as HTMLButtonElement;
+    this.modal = new bootstrap.Modal(document.getElementById("servicio"));
+
     this.selTipoServicio.onchange = () => this.actualizarCampos();
   }
 
   private actualizarCampos(): void {
-    this.rowEdicionVertical.hidden = this.selTipoServicio.value !== "video";
+    this.rowEdicionVertical.hidden = this.selTipoServicio.value !== "Grabacion";
   }
 
   get nombreCliente(): string {
     return this.inNombreCliente.value.trim();
   }
 
-  get horasReservadas(): number {
-    return this.inHorasReservadas.valueAsNumber;
+  get horaReservada(): number {
+    return +this.inHoraReservada.value;
   }
 
   get tipoServicio(): string {
-    return this.selTipoServicio.value;
+    return this.selTipoServicio.value.trim();
   }
 
   get edicionVertical(): boolean {
@@ -52,18 +53,11 @@ export default class vServicioBootstrap implements iServicio {
     this.btCancelar.onclick = callback;
   }
 
-  reportarError(mensaje: string): void {
-    this.lblError.textContent = mensaje;
-    this.lblError.hidden = false;
-  }
-
   mostrar(): void {
     this.inNombreCliente.value = "";
-    this.inHorasReservadas.value = "";
-    this.selTipoServicio.value = "estandar";
+    this.inHoraReservada.value = "";
+    this.selTipoServicio.value = "Estandar";
     this.chkEdicionVertical.checked = false;
-    this.lblError.textContent = "";
-    this.lblError.hidden = true;
     this.actualizarCampos();
     this.modal.show();
   }

@@ -14,6 +14,9 @@ export default class mEstudio {
             this.auxNombreCliente = s.nombreCliente;
         }
     }
+    procesarReserva(s) {
+        this.procesarServicio(s);
+    }
     get ingresoTotalEstudio() {
         return this.acMontoTotal;
     }

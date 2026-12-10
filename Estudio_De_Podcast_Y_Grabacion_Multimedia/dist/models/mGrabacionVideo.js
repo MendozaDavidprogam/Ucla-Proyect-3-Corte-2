@@ -1,9 +1,13 @@
-import { mServicio } from "./mServicio.js";
+import mServicio from "./mServicio.js";
 export class mGrabacionVideo extends mServicio {
     _edicionVertical;
-    constructor({ nombreCliente, horaReservada, tipoServicio, edicionVertical }) {
-        super({ nombreCliente, horaReservada, tipoServicio });
-        this._edicionVertical = edicionVertical;
+    constructor({ nombreCliente, cliente, horaReservada, horas, tipoServicio, edicionVertical, clipsRedes }) {
+        super({
+            nombreCliente: nombreCliente ?? cliente,
+            horaReservada: horaReservada ?? horas,
+            tipoServicio: tipoServicio ?? "Grabacion",
+        });
+        this._edicionVertical = edicionVertical ?? clipsRedes ?? false;
     }
     set edicionVertical(ev) {
         this._edicionVertical = ev;
@@ -20,7 +24,7 @@ export class mGrabacionVideo extends mServicio {
         }
     }
     montoTotal() {
-        return (this.horaReservada * 12) + (this.horaReservada * 8) + this.montoFijo();
+        return super.montoTotal() + (this.horaReservada * 8) + this.montoFijo();
     }
     servicio() {
         return "Video Podcast";

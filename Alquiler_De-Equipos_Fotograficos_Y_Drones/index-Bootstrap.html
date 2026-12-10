@@ -120,14 +120,14 @@
 
     <script type="module">
         import cModuloPrestamo from "./dist/controllers/cModuloPrestamo.js";
-        import cContrato from "./dist/controllers/cContrato.js";
+        import cPrestamoEquipo from "./dist/controllers/cPrestamoEquipo.js";
         import vModuloPrestamoBootstrap from "./dist/views/vModuloPrestamoBootstrap.js";
-        import vContratoBootstrap from "./dist/views/vContratoBootstrap.js";
+        import vPrestamoEquipoBootstrap from "./dist/views/vPrestamoEquipoBootstrap.js";
 
         const vistaMayor = new vModuloPrestamoBootstrap();
-        const vistaMenor = new vContratoBootstrap();
+        const vistaMenor = new vPrestamoEquipoBootstrap();
 
-        const controladorMenor = new cContrato(vistaMenor);
+        const controladorMenor = new cPrestamoEquipo(vistaMenor);
         new cModuloPrestamo(vistaMayor, controladorMenor);
     </script>
 </body>
