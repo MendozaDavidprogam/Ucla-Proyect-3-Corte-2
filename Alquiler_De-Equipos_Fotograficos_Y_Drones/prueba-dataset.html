@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prueba del dataset - Alquiler de Equipos Fotográficos y Drones - Bootstrap</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+</head>
+<body class="bg-light">
+    <div class="container py-4" style="max-width: 720px;">
+        <section id="prueba" class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h4 mb-0">Prueba del dataset: Alquiler de Equipos</h2>
+                </div>
+
+                <hr />
+
+                <div class="mb-3">
+                    <div class="fw-semibold mb-1">Contratos procesados:</div>
+                    <div id="prueba_lstContratos" class="small text-secondary"></div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <div class="p-3 bg-body-tertiary rounded border h-100">
+                            <div class="text-muted small">Ingreso total por alquileres</div>
+                            <div class="fs-5 fw-bold"><span id="prueba_lblIngreso">$0.00</span></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="p-3 bg-body-tertiary rounded border h-100">
+                            <div class="text-muted small">Total en depósitos de garantía</div>
+                            <div class="fs-5 fw-bold"><span id="prueba_lblDepositos">$0.00</span></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="p-3 bg-body-tertiary rounded border h-100">
+                            <div class="text-muted small">Promedio de días de alquiler</div>
+                            <div class="fs-5 fw-bold"><span id="prueba_lblPromedio">0.00 días</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="module">
+        import { lineas } from "./dist/pruebaDataset.js";
+
+        const lst = document.getElementById("prueba_lstContratos");
+        lineas.slice(0, 5).forEach((detalle) => {
+            const linea = document.createElement("div");
+            linea.className = "py-1 border-bottom";
+            linea.textContent = detalle;
+            lst.appendChild(linea);
+        });
+
+        const valor = (linea) => linea.split(": ")[1];
+        document.getElementById("prueba_lblIngreso").textContent = valor(lineas[5]);
+        document.getElementById("prueba_lblDepositos").textContent = valor(lineas[6]);
+        document.getElementById("prueba_lblPromedio").textContent = valor(lineas[7]);
+    </script>
+</body>
+</html>
