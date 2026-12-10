@@ -4,66 +4,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Servicio Técnico - HTML Plano</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 20px; }
-    #reparacion { margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 340px; }
-    #body_listaOrdenes { margin: 10px 0; }
-    #resumen { margin-top: 15px; border: 1px solid #aaa; padding: 10px; background: #f9f9f9; }
-    label { display: block; margin: 6px 0 2px; }
-    input[type="text"], input[type="number"], select { width: 100%; padding: 4px; box-sizing: border-box; }
-    .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
-    button { margin: 4px 2px; padding: 6px 14px; cursor: pointer; }
-  </style>
+  <title>Estudio de Podcast y Grabación Multimedia - HTML Plano</title>
 </head>
 
 <body>
 
   <section id="body">
-    <h2>Estudio de podcast y grabacion multimedia</h2>
-    <button id="body_btNuevoServicio">Nuevo Servicio</button>
+    <h2>Estudio de Podcast y Grabación Multimedia (HTML Plano)</h2>
+    <button id="body_btNuevoServicio">Nuevo servicio</button>
     <hr>
-
-    <div id="body_listaServicio">
-      <!-- Los servicios procesados aparecen aquí -->
-    </div>
-
-    <div id="resumen">
-      <strong>Resumen del Estudio</strong><br>
-      Ingreso total del estudio: <span id="body_lblIngresoTotalEstudio">$0.00</span><br>
-      Promedio de horas reservadas: <span id="body_lblPromedioHoraReservada">0.00%</span><br>
-      Nombre del cliente con mayor volumen de datos: <span id="body_lblNombreClienteMaxDato">—</span>
-    </div>
+    <div id="body_listaServicio"></div>
+    <hr>
+    <div>Ingreso total del estudio: <span id="body_lblIngresoTotalEstudio">$0.00</span></div>
+    <div>Promedio de horas reservadas: <span id="body_lblPromedioHoraReservada">0.00h</span></div>
+    <div>Cliente con mayor volumen de datos: <span id="body_lblNombreClienteMaxDato">—</span></div>
   </section>
 
-  <!-- Formulario de ingreso de los servicos (oculto inicialmente) -->
-  <section id="servicio" hidden >
-    <h5>Registro de los servicios del estudio</h5>
-
-    <label>Nombre del Cliente:
-      <input type="text" id="ser_NombreCliente" placeholder="Ej: Maria">
-    </label>
-
-    <label>Horas Reservadas:
-      <input type="number" id="ser_HoraReservada" placeholder="1">
-    </label>
-
-    <label>Tipo de Servicio:
-      <select id="ser_selTipo">
-        <option value="Estandar">Estandar</option>
-        <option value="Grabacion">Video Podcast</option>
-        <option value="Musical">Musical</option>
-      </select>
-    </label>
-
-    <div class="check-row" id="rep_rowReciclaje" hidden>
-      <input type="checkbox" id="rep_chkEdicionVertical">
-      <label for="rep_chkEdicionVertical" style="display:inline; margin:0;">Edicion de Clips Verticales 18$</label>
+  <section id="servicio" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 320px;">
+    <h5>Registrar servicio</h5>
+    <div>
+      <label>Nombre del cliente:
+        <input type="text" id="ser_NombreCliente" placeholder="Ej: María">
+      </label>
     </div>
-
+    <div>
+      <label>Horas reservadas:
+        <input type="number" id="ser_HoraReservada" min="0" step="1" placeholder="Ej: 2">
+      </label>
+    </div>
+    <div>
+      <label>Tipo de servicio:
+        <select id="ser_selTipo">
+          <option value="Estandar">Cabina estándar</option>
+          <option value="Grabacion">Video podcast 4K</option>
+          <option value="Musical">Producción musical</option>
+        </select>
+      </label>
+    </div>
+    <div id="rep_rowReciclaje" hidden>
+      <label>
+        <input type="checkbox" id="rep_chkEdicionVertical"> Edición de clips verticales (+$18)
+      </label>
+    </div>
     <br>
     <button id="ser_btCancelar">Cancelar</button>
-    <button id="ser_btAceptar">Registrar</button>
+    <button id="ser_btAceptar">Aceptar</button>
   </section>
 
   <script type="module">

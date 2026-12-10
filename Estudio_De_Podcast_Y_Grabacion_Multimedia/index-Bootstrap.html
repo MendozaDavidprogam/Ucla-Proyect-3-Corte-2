@@ -4,108 +4,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio de Podcast y Grabación Multimedia - Bootstrap</title>
+  <title>Estudio de Podcast y Grabación Multimedia MVC - Bootstrap</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    #body_listaServicio .list-group-item {
+      padding: .25rem 0;
+      background: transparent;
+      color: inherit;
+      border: 0;
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+  </style>
 </head>
 
-<body>
-  <main id="body" class="container py-5">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-      <div>
-        <h1 class="h2 mb-1">Estudio de podcast y grabación multimedia</h1>
-        <p class="text-body-secondary mb-0">Registro y resumen de servicios</p>
-      </div> 
-      <br>
-      <button type="button" class="btn btn-primary" id="body_btNuevoServicio">
-        Nuevo servicio
-      </button>
-    </div>
+<body class="bg-light">
+  <div class="container py-4" style="max-width: 720px;">
+    <section id="body" class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h4 mb-0">Estudio de Podcast y Grabación Multimedia</h2>
+          <button id="body_btNuevoServicio" type="button" class="btn btn-primary">
+            Nuevo Servicio
+          </button>
+        </div>
 
-    <section class="card mb-4" aria-labelledby="servicios-title">
-      <div class="card-header fw-semibold" id="servicios-title">Servicios procesados</div>
-      <div class="list-group list-group-flush" id="body_listaServicio">
-        <div class="list-group-item fw-semibold bg-body-tertiary">
-          <div class="row g-0">
+        <hr />
+
+        <div class="mb-3">
+          <div class="fw-semibold mb-1">Servicios procesados:</div>
+          <div class="row g-0 small fw-semibold border-bottom pb-1">
             <div class="col-4">Cliente</div>
             <div class="col-4">Total</div>
             <div class="col-4">Datos</div>
           </div>
+          <div id="body_listaServicio" class="small text-secondary"></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-sm-4">
+            <div class="p-3 bg-body-tertiary rounded border">
+              <div class="text-muted small">Ingreso total del estudio</div>
+              <div class="fs-5 fw-bold"><span id="body_lblIngresoTotalEstudio">$0.00</span></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-body-tertiary rounded border">
+              <div class="text-muted small">Promedio de horas reservadas</div>
+              <div class="fs-5 fw-bold"><span id="body_lblPromedioHoraReservada">0.00</span> h</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-body-tertiary rounded border">
+              <div class="text-muted small">Cliente con mayor volumen de datos</div>
+              <div class="fs-5 fw-bold"><span id="body_lblNombreClienteMaxDato">—</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+  </div>
 
-    <section class="card" aria-labelledby="resumen-title">
-      <div class="card-header fw-semibold" id="resumen-title">Resumen del estudio</div>
-      <div class="card-body">
-        <dl class="row mb-0">
-          <dt class="col-sm-8">Ingreso total del estudio</dt>
-          <dd class="col-sm-4 text-sm-end fw-bold text-success" id="body_lblIngresoTotalEstudio">$0.00</dd>
-
-          <dt class="col-sm-8">Promedio de horas reservadas</dt>
-          <dd class="col-sm-4 text-sm-end fw-bold text-info" id="body_lblPromedioHoraReservada">0.00</dd>
-
-          <dt class="col-sm-8">Cliente con mayor volumen de datos</dt>
-          <dd class="col-sm-4 text-sm-end fw-bold text-warning mb-0" id="body_lblNombreClienteMaxDato">—</dd>
-        </dl>
-      </div>
-    </section>
-  </main>
-
-  <div class="modal fade" id="servicio" tabindex="-1" aria-labelledby="servicio-title" aria-hidden="true"
+  <div class="modal fade" id="servicio" tabindex="-1" aria-hidden="true"
     data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5" id="servicio-title">Registro de servicio</h2>
-        </div>
+      <div class="modal-content shadow-sm border-primary">
         <div class="modal-body">
+          <h5 class="card-title mb-3">Procesar Servicio del Estudio</h5>
+
           <div class="mb-3">
-            <label class="form-label" for="ser_NombreCliente">Nombre del cliente</label>
-            <input type="text" class="form-control" id="ser_NombreCliente" placeholder="Ej.: María">
+            <label for="ser_NombreCliente" class="form-label">Nombre del cliente</label>
+            <input type="text" id="ser_NombreCliente" class="form-control" placeholder="Ej: María" />
           </div>
 
           <div class="mb-3">
-            <label class="form-label" for="ser_HoraReservada">Horas reservadas</label>
-            <input type="number" class="form-control" id="ser_HoraReservada" min="0" step="1" placeholder="Ej.: 1">
+            <label for="ser_HoraReservada" class="form-label">Horas reservadas</label>
+            <input type="number" id="ser_HoraReservada" class="form-control" min="0" step="1" placeholder="Ej: 2" />
           </div>
 
           <div class="mb-3">
-            <label class="form-label" for="ser_selTipo">Tipo de servicio</label>
-            <select class="form-select" id="ser_selTipo">
-              <option value="Estandar">Servicio estándar</option>
-              <option value="Grabacion">Grabación de video podcast</option>
+            <label for="ser_selTipo" class="form-label">Tipo de servicio</label>
+            <select id="ser_selTipo" class="form-select">
+              <option value="Estandar">Cabina estándar</option>
+              <option value="Grabacion">Video podcast 4K</option>
               <option value="Musical">Producción musical</option>
             </select>
           </div>
 
-          <div class="form-check" id="rep_rowReciclaje" hidden>
-            <input class="form-check-input" type="checkbox" id="rep_chkEdicionVertical">
-            <label class="form-check-label" for="rep_chkEdicionVertical">
+          <div id="rep_rowReciclaje" hidden class="mb-3 form-check">
+            <input type="checkbox" id="rep_chkEdicionVertical" class="form-check-input" />
+            <label for="rep_chkEdicionVertical" class="form-check-label">
               Edición de clips verticales (+$18)
             </label>
           </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="ser_btCancelar">Cancelar</button>
-          <button type="button" class="btn btn-success" id="ser_btAceptar">Registrar servicio</button>
+
+          <div class="d-flex justify-content-end gap-2">
+            <button id="ser_btCancelar" type="button" class="btn btn-outline-secondary">
+              Cancelar
+            </button>
+            <button id="ser_btAceptar" type="button" class="btn btn-success">
+              Aceptar
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
   <script type="module">
     import cEstudio from "./dist/controllers/cEstudio.js";
     import cServicio from "./dist/controllers/cServicio.js";
-
     import vEstudioBootstrap from "./dist/views/vEstudioBootstrap.js";
     import vServicioBootstrap from "./dist/views/vServicioBootstrap.js";
 
-    const vistaEstudio = new vEstudioBootstrap();
-    const vistaServicio = new vServicioBootstrap();
+    const vistaMayor = new vEstudioBootstrap();
+    const vistaMenor = new vServicioBootstrap();
 
-    const controladorServicio = new cServicio(vistaServicio);
-    new cEstudio(vistaEstudio, controladorServicio);
+    const controladorMenor = new cServicio(vistaMenor);
+    new cEstudio(vistaMayor, controladorMenor);
   </script>
 </body>
 

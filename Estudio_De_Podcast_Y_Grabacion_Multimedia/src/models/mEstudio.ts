@@ -32,7 +32,6 @@ export default class mEstudio {
     return this.acHoraReservada/ this.cntHora;
   }
 
-
   get nombreClienteMaxDato():string{
     return this.auxNombreCliente;
   }

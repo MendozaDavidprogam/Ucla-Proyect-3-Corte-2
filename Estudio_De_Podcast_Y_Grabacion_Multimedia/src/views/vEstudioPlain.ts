@@ -47,7 +47,6 @@ export default class vEstudio implements iEstudio {
     montoTotal: number;
   })
   {
-    // Agregar línea de orden procesada
     const item = document.createElement("div");
     item.innerHTML = `<strong>Cliente:</strong> ${nombreCliente} -->  <strong>Total:</strong> $${montoTotal.toFixed(2)} |  <strong>Datos:</strong> ${datoTemporal} GB >`;
     this.listaServicio.appendChild(item);
