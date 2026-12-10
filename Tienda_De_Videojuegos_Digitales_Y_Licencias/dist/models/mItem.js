@@ -29,12 +29,6 @@ export default class mItem {
     montoFinal() {
         return this.precioBase;
     }
-    nubeGB() {
-        return 0;
-    }
-    bonoCreditos() {
-        return 0;
-    }
     seguroDigital() {
         return this.precioBase * 0.02;
     }

@@ -1,3 +1,4 @@
+import mMonedas from "./mMonedas.js";
 export default class mTienda {
     acumFacturado = 0;
     acumBonos = 0;
@@ -11,7 +12,9 @@ export default class mTienda {
     }
     procesarItem(i) {
         this.acumFacturado += i.montoFinal();
-        this.acumBonos += i.bonoCreditos();
+        if (i instanceof mMonedas) {
+            this.acumBonos += i.bonoCreditos();
+        }
         this.acumNube += i.nubeGB();
         this.acumSeguros += i.seguroDigital();
     }

@@ -7,7 +7,7 @@ export default class mMonedas extends mItem {
         return super.montoFinal() + 1.2 + this.seguroDigital();
     }
     nubeGB() {
-        return super.nubeGB() + 0.5;
+        return 0.5;
     }
     seguroDigital() {
         return super.seguroDigital() * 2;
@@ -16,9 +16,7 @@ export default class mMonedas extends mItem {
         if (this.precioBase > 20) {
             return this.precioBase * 0.15;
         }
-        else {
-            return super.bonoCreditos();
-        }
+        return 0;
     }
 }
 //# sourceMappingURL=mMonedas.js.map

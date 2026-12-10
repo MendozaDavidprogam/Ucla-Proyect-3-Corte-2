@@ -18,18 +18,17 @@ export default class mMonedas extends mItem {
   }
 
   override nubeGB(): number {
-    return super.nubeGB() + 0.5;
+    return 0.5;
   }
 
   override seguroDigital(): number {
     return super.seguroDigital() * 2;
   }
 
-  override bonoCreditos(): number {
+  bonoCreditos(): number {
     if (this.precioBase > 20) {
       return this.precioBase * 0.15;
-    } else {
-      return super.bonoCreditos();
     }
+    return 0;
   }
 }

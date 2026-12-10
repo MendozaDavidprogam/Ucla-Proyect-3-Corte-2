@@ -37,7 +37,7 @@ export default class mJuego extends mItem {
         }
     }
     nubeGB() {
-        let nube = super.nubeGB() + 45;
+        let nube = 45;
         if (this.edicionDeluxe === true) {
             nube = nube + 15;
         }

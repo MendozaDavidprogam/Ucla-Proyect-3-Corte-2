@@ -1,4 +1,4 @@
-export default class mItem {
+export default abstract class mItem {
   protected _id: string = "";
   protected _nombre: string = "";
   protected _precioBase: number = 0;
@@ -43,13 +43,7 @@ export default class mItem {
     return this.precioBase;
   }
 
-  nubeGB(): number {
-    return 0;
-  }
-
-  bonoCreditos(): number {
-    return 0;
-  }
+  abstract nubeGB(): number;
 
   seguroDigital(): number {
     return this.precioBase * 0.02;

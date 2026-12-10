@@ -1,4 +1,5 @@
 import mItem from "./mItem.js";
+import mMonedas from "./mMonedas.js";
 
 export default class mTienda {
   private acumFacturado: number = 0;
@@ -15,7 +16,9 @@ export default class mTienda {
 
   procesarItem(i: mItem): void {
     this.acumFacturado += i.montoFinal();
-    this.acumBonos += i.bonoCreditos();
+    if (i instanceof mMonedas) {
+      this.acumBonos += i.bonoCreditos();
+    }
     this.acumNube += i.nubeGB();
     this.acumSeguros += i.seguroDigital();
   }
