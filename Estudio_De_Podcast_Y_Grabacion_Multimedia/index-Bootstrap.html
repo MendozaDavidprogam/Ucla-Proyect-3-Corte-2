@@ -33,28 +33,35 @@
         <div class="mb-3">
           <div class="fw-semibold mb-1">Servicios procesados:</div>
           <div class="row g-0 small fw-semibold border-bottom pb-1">
-            <div class="col-4">Cliente</div>
-            <div class="col-4">Total</div>
-            <div class="col-4">Datos</div>
+            <div class="col-3">Cliente</div>
+            <div class="col-3">Respaldo</div>
+            <div class="col-3">Total</div>
+            <div class="col-3">Datos</div>
           </div>
           <div id="body_listaServicio" class="small text-secondary"></div>
         </div>
 
         <div class="row g-3">
-          <div class="col-sm-4">
-            <div class="p-3 bg-body-tertiary rounded border">
+          <div class="col-sm-6">
+            <div class="p-3 bg-body-tertiary rounded border h-100">
+              <div class="text-muted small">Total recaudado por respaldo</div>
+              <div class="fs-5 fw-bold"><span id="body_lblTotalRespaldo">$0.00</span></div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-3 bg-body-tertiary rounded border h-100">
               <div class="text-muted small">Ingreso total del estudio</div>
               <div class="fs-5 fw-bold"><span id="body_lblIngresoTotalEstudio">$0.00</span></div>
             </div>
           </div>
-          <div class="col-sm-4">
-            <div class="p-3 bg-body-tertiary rounded border">
+          <div class="col-sm-6">
+            <div class="p-3 bg-body-tertiary rounded border h-100">
               <div class="text-muted small">Promedio de horas reservadas</div>
               <div class="fs-5 fw-bold"><span id="body_lblPromedioHoraReservada">0.00</span> h</div>
             </div>
           </div>
-          <div class="col-sm-4">
-            <div class="p-3 bg-body-tertiary rounded border">
+          <div class="col-sm-6">
+            <div class="p-3 bg-body-tertiary rounded border h-100">
               <div class="text-muted small">Cliente con mayor volumen de datos</div>
               <div class="fs-5 fw-bold"><span id="body_lblNombreClienteMaxDato">—</span></div>
             </div>

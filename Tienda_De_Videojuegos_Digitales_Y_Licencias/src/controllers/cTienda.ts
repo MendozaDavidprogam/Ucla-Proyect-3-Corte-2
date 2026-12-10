@@ -20,6 +20,7 @@ export default class cTienda {
         this.mTienda.procesarItem(item);
         this.vTienda.listarItem({ detalle: item.reportar() });
         this.vTienda.reportar({
+          totalSeguros: this.mTienda.totalSeguros(),
           totalFacturado: this.mTienda.totalFacturado(),
           totalBonos: this.mTienda.totalBonos(),
           totalNube: this.mTienda.totalNube(),

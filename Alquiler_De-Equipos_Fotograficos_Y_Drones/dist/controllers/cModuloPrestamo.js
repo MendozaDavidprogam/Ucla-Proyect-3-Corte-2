@@ -18,7 +18,8 @@ export default class cModuloPrestamo {
     procesarContrato(contrato) {
         const alquiler = contrato.montoAlquiler();
         const deposito = contrato.depositoGarantia();
-        const detalleContrato = `${contrato.codigo} -> Alquiler: $${alquiler.toFixed(2)} | Depósito: $${deposito.toFixed(2)}`;
+        const porcentaje = Math.round(contrato.porcentajeDeposito() * 100);
+        const detalleContrato = `${contrato.codigo} -> Alquiler: $${alquiler.toFixed(2)} | Depósito (${porcentaje}%): $${deposito.toFixed(2)}`;
         this.modelo.procesarContrato(contrato);
         this.vistaMayor.reportar({
             detalleContrato,

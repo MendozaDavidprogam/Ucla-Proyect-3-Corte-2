@@ -4,32 +4,34 @@ import { mDron } from "./models/mDron.js";
 import { mColectivoAudiovisual } from "./models/mColectivoAudiovisual.js";
 import { mPrestamoEquipo } from "./models/mPrestamoEquipo.js";
 
-const e1: mAccesorioEstandar = new mAccesorioEstandar("EQ10", 3);
-const e2: mCamara = new mCamara("EQ11", 2, false);
-const e3: mDron = new mDron("EQ12", 2, true);
-const e4: mCamara = new mCamara("EQ13", 3, true);
-const e5: mDron = new mDron("EQ14", 2, false);
-
-const alquileres: mColectivoAudiovisual = new mColectivoAudiovisual();
-
-alquileres.procesarContrato(e1);
-alquileres.procesarContrato(e2);
-alquileres.procesarContrato(e3);
-alquileres.procesarContrato(e4);
-alquileres.procesarContrato(e5);
-
 const detalle = (c: mPrestamoEquipo): string =>
-  `${c.codigo} -> Alquiler: $${c.montoAlquiler().toFixed(2)} | Depósito: $${c.depositoGarantia().toFixed(2)}`;
+  `${c.codigo} -> Alquiler: $${c.montoAlquiler().toFixed(2)} | Depósito (${Math.round(c.porcentajeDeposito() * 100)}%): $${c.depositoGarantia().toFixed(2)}`;
 
-export const lineas: string[] = [
-  detalle(e1),
-  detalle(e2),
-  detalle(e3),
-  detalle(e4),
-  detalle(e5),
-  `Ingreso total por alquileres: $${alquileres.totalIngresoAlquiler().toFixed(2)}`,
-  `Total en depósitos de garantía: $${alquileres.totalDepositosGarantia().toFixed(2)}`,
-  `Promedio de días de alquiler: ${alquileres.promedioDiasAlquiler().toFixed(2)} días`,
-];
+function procesar(contratos: mPrestamoEquipo[]): string[] {
+  const alquileres: mColectivoAudiovisual = new mColectivoAudiovisual();
+  contratos.forEach((c) => alquileres.procesarContrato(c));
+  return [
+    ...contratos.map(detalle),
+    `Ingreso total por alquileres: $${alquileres.totalIngresoAlquiler().toFixed(2)}`,
+    `Total en depósitos de garantía: $${alquileres.totalDepositosGarantia().toFixed(2)}`,
+    `Promedio de días de alquiler: ${alquileres.promedioDiasAlquiler().toFixed(2)} días`,
+  ];
+}
 
-lineas.forEach((linea) => console.log(linea));
+const a1: mCamara = new mCamara("EQ1", 2, true);
+const a2: mDron = new mDron("EQ2", 3, true);
+const a3: mAccesorioEstandar = new mAccesorioEstandar("EQ3", 2);
+const a4: mDron = new mDron("EQ4", 1, false);
+export const lineasA: string[] = procesar([a1, a2, a3, a4]);
+
+const b1: mAccesorioEstandar = new mAccesorioEstandar("EQ10", 3);
+const b2: mCamara = new mCamara("EQ11", 2, false);
+const b3: mDron = new mDron("EQ12", 2, true);
+const b4: mCamara = new mCamara("EQ13", 3, true);
+const b5: mDron = new mDron("EQ14", 2, false);
+export const lineasB: string[] = procesar([b1, b2, b3, b4, b5]);
+
+console.log("--- Dataset A ---");
+lineasA.forEach((l) => console.log(l));
+console.log("--- Dataset B ---");
+lineasB.forEach((l) => console.log(l));

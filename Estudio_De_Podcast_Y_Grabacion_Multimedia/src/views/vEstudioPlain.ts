@@ -4,6 +4,7 @@ export default class vEstudio implements iEstudio {
   private vista: HTMLElement | null;
   private btNuevaServicio: HTMLButtonElement;
   private listaServicio: HTMLElement;
+  private lblTotalRespaldo: HTMLElement;
   private lblIngresoTotalEstudio: HTMLElement;
   private lblPromedioHoraReservada: HTMLElement;
   private lblAuxNombreClienteMaxDato: HTMLElement;
@@ -12,6 +13,7 @@ export default class vEstudio implements iEstudio {
     this.vista = document.getElementById("body");
     this.btNuevaServicio = document.getElementById("body_btNuevoServicio") as HTMLButtonElement;
     this.listaServicio = document.getElementById("body_listaServicio") as HTMLElement;
+    this.lblTotalRespaldo = document.getElementById("body_lblTotalRespaldo") as HTMLElement;
     this.lblIngresoTotalEstudio = document.getElementById("body_lblIngresoTotalEstudio") as HTMLElement;
     this.lblPromedioHoraReservada = document.getElementById("body_lblPromedioHoraReservada") as HTMLElement;
     this.lblAuxNombreClienteMaxDato = document.getElementById("body_lblNombreClienteMaxDato") as HTMLElement;
@@ -22,17 +24,19 @@ export default class vEstudio implements iEstudio {
   }
 
   reportar({
+    totalRespaldo,
     promedioHoraReservada,
     ingresoTotalEstudio,
     auxNombreClienteMaxDato,
   }: {
-    
+    totalRespaldo: number;
     promedioHoraReservada: number;
     ingresoTotalEstudio: number;
     auxNombreClienteMaxDato: string;
   }): void {
 
     // Actualizar resumen
+    this.lblTotalRespaldo.innerHTML = `$${totalRespaldo.toFixed(2)}`;
     this.lblIngresoTotalEstudio.innerHTML = `$${ingresoTotalEstudio.toFixed(2)}`;
     this.lblPromedioHoraReservada.innerHTML = `${promedioHoraReservada.toFixed(2)}h`;
     this.lblAuxNombreClienteMaxDato.innerHTML = auxNombreClienteMaxDato;
@@ -40,15 +44,17 @@ export default class vEstudio implements iEstudio {
   reportarServicio({
     nombreCliente,
     datoTemporal,
+    cargoRespaldo,
     montoTotal
   }:{
     nombreCliente: string;
     datoTemporal: number;
+    cargoRespaldo: number;
     montoTotal: number;
   })
   {
     const item = document.createElement("div");
-    item.innerHTML = `<strong>Cliente:</strong> ${nombreCliente} -->  <strong>Total:</strong> $${montoTotal.toFixed(2)} |  <strong>Datos:</strong> ${datoTemporal} GB >`;
+    item.innerHTML = `<strong>Cliente:</strong> ${nombreCliente} -->  <strong>Respaldo:</strong> $${cargoRespaldo.toFixed(2)} | <strong>Total:</strong> $${montoTotal.toFixed(2)} | <strong>Datos:</strong> ${datoTemporal} GB`;
     this.listaServicio.appendChild(item);
   }
 

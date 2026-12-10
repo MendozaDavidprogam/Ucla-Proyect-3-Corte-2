@@ -1,6 +1,7 @@
 import mServicio  from "./mServicio.js";
 export default class mEstudio {
   private acMontoTotal: number = 0;
+  private acRespaldo: number = 0;
   private acHoraReservada: number = 0;
   private cntHora:number= 0;
   private auxNombreCliente: string = "";
@@ -10,6 +11,7 @@ export default class mEstudio {
     const montoTotal = s.montoTotal();
 
     this.acMontoTotal += montoTotal;
+    this.acRespaldo += s.cargoRespaldo();
     this.acHoraReservada += s.horaReservada;
     this.cntHora++
 
@@ -25,6 +27,10 @@ export default class mEstudio {
 
   get ingresoTotalEstudio(): number {
     return this.acMontoTotal;
+  }
+
+  get totalRespaldo(): number {
+    return this.acRespaldo;
   }
 
   get promedioHoraReservada():  number {

@@ -22,7 +22,14 @@ export class mCamara extends mPrestamoEquipo {
     return this._accesorioLentes ? tarifaBaseCamara + extraLentes : tarifaBaseCamara;
   }
 
-  override depositoGarantia(): number {
-    return this.montoAlquiler() * 0.5;
+  override porcentajeBaseDeposito(): number {
+    return 0.5;
+  }
+
+  override descuentoDeposito(): number {
+    if (this._accesorioLentes) {
+      return 0;
+    }
+    return super.descuentoDeposito();
   }
 }

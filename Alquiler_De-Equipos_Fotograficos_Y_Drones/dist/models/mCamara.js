@@ -16,8 +16,14 @@ export class mCamara extends mPrestamoEquipo {
         const extraLentes = 7.0;
         return this._accesorioLentes ? tarifaBaseCamara + extraLentes : tarifaBaseCamara;
     }
-    depositoGarantia() {
-        return this.montoAlquiler() * 0.5;
+    porcentajeBaseDeposito() {
+        return 0.5;
+    }
+    descuentoDeposito() {
+        if (this._accesorioLentes) {
+            return 0;
+        }
+        return super.descuentoDeposito();
     }
 }
 //# sourceMappingURL=mCamara.js.map

@@ -14,11 +14,15 @@ export default class mMonedas extends mItem {
   }
 
   override montoFinal(): number {
-    return super.montoFinal() + 1.2;
+    return super.montoFinal() + 1.2 + this.seguroDigital();
   }
 
   override nubeGB(): number {
     return super.nubeGB() + 0.5;
+  }
+
+  override seguroDigital(): number {
+    return super.seguroDigital() * 2;
   }
 
   override bonoCreditos(): number {

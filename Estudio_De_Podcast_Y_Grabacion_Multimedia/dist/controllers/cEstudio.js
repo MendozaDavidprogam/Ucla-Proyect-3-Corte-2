@@ -16,8 +16,10 @@ export default class cEstudio {
                     nombreCliente: servicio.nombreCliente,
                     montoTotal: servicio.montoTotal(),
                     datoTemporal: servicio.respaldoTemporal(),
+                    cargoRespaldo: servicio.cargoRespaldo(),
                 });
                 this.vEstudio.reportar({
+                    totalRespaldo: this.mEstudio.totalRespaldo,
                     ingresoTotalEstudio: this.mEstudio.ingresoTotalEstudio,
                     promedioHoraReservada: this.mEstudio.promedioHoraReservada,
                     auxNombreClienteMaxDato: this.mEstudio.nombreClienteMaxDato

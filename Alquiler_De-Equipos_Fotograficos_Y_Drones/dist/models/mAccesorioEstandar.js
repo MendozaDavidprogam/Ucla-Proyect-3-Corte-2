@@ -6,8 +6,8 @@ export class mAccesorioEstandar extends mPrestamoEquipo {
     tarifaDiaria() {
         return 4.0;
     }
-    depositoGarantia() {
-        return this.montoAlquiler() * 0.2;
+    porcentajeBaseDeposito() {
+        return 0.2;
     }
 }
 //# sourceMappingURL=mAccesorioEstandar.js.map

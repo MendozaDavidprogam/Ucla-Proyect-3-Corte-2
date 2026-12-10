@@ -46,6 +46,9 @@ export class mGrabacionVideo extends mServicio {
   override montoTotal(): number {
     return super.montoTotal() + (this.horaReservada * 8) + this.montoFijo()
   }
+  override cargoRespaldo(): number {
+    return Math.max(4.0, super.cargoRespaldo());
+  }
   override servicio(): string {
     return "Video Podcast";
   }

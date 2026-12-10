@@ -31,6 +31,12 @@ export class mProduccionMusical extends mServicio {
     override montoTotal(): number {
         return super.montoTotal() + (this.horaReservada * 5) - this.descuento();
     }
+    override cargoRespaldo(): number {
+        if (this.horaReservada > 3) {
+            return 0;
+        }
+        return super.cargoRespaldo();
+    }
     override servicio(): string {
         return "Musical";
     }

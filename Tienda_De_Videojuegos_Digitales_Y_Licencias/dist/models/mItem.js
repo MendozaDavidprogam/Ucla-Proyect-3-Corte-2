@@ -35,8 +35,11 @@ export default class mItem {
     bonoCreditos() {
         return 0;
     }
+    seguroDigital() {
+        return this.precioBase * 0.02;
+    }
     reportar() {
-        return `${this.id} (${this.nombre}) -> Total: $${this.montoFinal().toFixed(2)} | Nube: ${this.nubeGB().toFixed(1)} GB`;
+        return `${this.id} (${this.nombre}) -> Seguro: $${this.seguroDigital().toFixed(2)} | Total: $${this.montoFinal().toFixed(2)} | Nube: ${this.nubeGB().toFixed(1)} GB`;
     }
 }
 //# sourceMappingURL=mItem.js.map

@@ -26,6 +26,9 @@ export class mGrabacionVideo extends mServicio {
     montoTotal() {
         return super.montoTotal() + (this.horaReservada * 8) + this.montoFijo();
     }
+    cargoRespaldo() {
+        return Math.max(4.0, super.cargoRespaldo());
+    }
     servicio() {
         return "Video Podcast";
     }

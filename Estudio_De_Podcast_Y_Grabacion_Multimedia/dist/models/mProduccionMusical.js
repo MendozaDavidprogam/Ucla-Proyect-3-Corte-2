@@ -16,6 +16,12 @@ export class mProduccionMusical extends mServicio {
     montoTotal() {
         return super.montoTotal() + (this.horaReservada * 5) - this.descuento();
     }
+    cargoRespaldo() {
+        if (this.horaReservada > 3) {
+            return 0;
+        }
+        return super.cargoRespaldo();
+    }
     servicio() {
         return "Musical";
     }

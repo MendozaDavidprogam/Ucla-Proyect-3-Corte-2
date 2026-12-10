@@ -21,6 +21,15 @@ export class mPrestamoEquipo {
     get diaAlquiler() {
         return this._diaAlquiler;
     }
+    descuentoDeposito() {
+        return this.diaAlquiler >= 3 ? 0.05 : 0;
+    }
+    porcentajeDeposito() {
+        return this.porcentajeBaseDeposito() - this.descuentoDeposito();
+    }
+    depositoGarantia() {
+        return this.montoAlquiler() * this.porcentajeDeposito();
+    }
     montoAlquiler() {
         return this._seguroBasico + this.tarifaDiaria() * this.diaAlquiler;
     }

@@ -1,5 +1,6 @@
 export default class mEstudio {
     acMontoTotal = 0;
+    acRespaldo = 0;
     acHoraReservada = 0;
     cntHora = 0;
     auxNombreCliente = "";
@@ -7,6 +8,7 @@ export default class mEstudio {
     procesarServicio(s) {
         const montoTotal = s.montoTotal();
         this.acMontoTotal += montoTotal;
+        this.acRespaldo += s.cargoRespaldo();
         this.acHoraReservada += s.horaReservada;
         this.cntHora++;
         if (this.maxDato < s.respaldoTemporal()) {
@@ -19,6 +21,9 @@ export default class mEstudio {
     }
     get ingresoTotalEstudio() {
         return this.acMontoTotal;
+    }
+    get totalRespaldo() {
+        return this.acRespaldo;
     }
     get promedioHoraReservada() {
         if (this.cntHora === 0)

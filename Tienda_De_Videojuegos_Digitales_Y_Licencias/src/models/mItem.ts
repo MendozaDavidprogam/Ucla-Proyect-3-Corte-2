@@ -51,7 +51,11 @@ export default class mItem {
     return 0;
   }
 
+  seguroDigital(): number {
+    return this.precioBase * 0.02;
+  }
+
   reportar(): string {
-    return `${this.id} (${this.nombre}) -> Total: $${this.montoFinal().toFixed(2)} | Nube: ${this.nubeGB().toFixed(1)} GB`;
+    return `${this.id} (${this.nombre}) -> Seguro: $${this.seguroDigital().toFixed(2)} | Total: $${this.montoFinal().toFixed(2)} | Nube: ${this.nubeGB().toFixed(1)} GB`;
   }
 }

@@ -10,60 +10,52 @@
 
 <body class="bg-light">
   <div class="container py-4" style="max-width: 720px;">
-    <section id="prueba" class="card shadow-sm mb-4">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h2 class="h4 mb-0">Prueba del dataset: Estudio de Podcast</h2>
-        </div>
-
-        <hr />
-
-        <div class="mb-3">
-          <div class="fw-semibold mb-1">Servicios procesados:</div>
-          <div id="prueba_lstServicios" class="small text-secondary"></div>
-        </div>
-
-        <div class="row g-3">
-          <div class="col-sm-4">
-            <div class="p-3 bg-body-tertiary rounded border">
-              <div class="text-muted small">Ingreso total del estudio</div>
-              <div class="fs-5 fw-bold">$<span id="prueba_lblIngresoTotal">0.00</span></div>
-            </div>
-          </div>
-          <div class="col-sm-4">
-            <div class="p-3 bg-body-tertiary rounded border">
-              <div class="text-muted small">Promedio de horas reservadas</div>
-              <div class="fs-5 fw-bold"><span id="prueba_lblPromedioHoras">0.00</span> h</div>
-            </div>
-          </div>
-          <div class="col-sm-4">
-            <div class="p-3 bg-body-tertiary rounded border">
-              <div class="text-muted small">Cliente con mayor volumen de datos</div>
-              <div class="fs-5 fw-bold"><span id="prueba_lblClienteMaxDato">—</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section id="datasets"></section>
   </div>
 
-  <!-- Al importar el módulo se ejecuta el bloque del profesor (5 reservas + estudio) y se obtienen sus 8 líneas -->
+  <!-- Al importar el módulo se ejecutan los bloques del profesor (Dataset A y Dataset B) y se obtienen sus líneas -->
   <script type="module">
-    import { lineas } from "./dist/pruebaDataset.js";
-
-    // Líneas 0-4: las 5 reservas | línea 5: ingreso | línea 6: promedio | línea 7: cliente con más datos
-    const lst = document.getElementById("prueba_lstServicios");
-    lineas.slice(0, 5).forEach((detalle) => {
-      const linea = document.createElement("div");
-      linea.className = "py-1 border-bottom";
-      linea.textContent = detalle;
-      lst.appendChild(linea);
-    });
+    import { lineasA, lineasB } from "./dist/pruebaDataset.js";
 
     const valor = (linea) => linea.split(": ")[1];
-    document.getElementById("prueba_lblIngresoTotal").textContent = valor(lineas[5]).replace("$", "");
-    document.getElementById("prueba_lblPromedioHoras").textContent = valor(lineas[6]).replace(" h", "");
-    document.getElementById("prueba_lblClienteMaxDato").textContent = valor(lineas[7]);
+
+    function tarjetaTotal(titulo, texto) {
+      const col = document.createElement("div");
+      col.className = "col-sm-6";
+      col.innerHTML = `<div class="p-3 bg-body-tertiary rounded border h-100">
+        <div class="text-muted small"></div><div class="fs-5 fw-bold"></div></div>`;
+      col.querySelector(".small").textContent = titulo;
+      col.querySelector(".fw-bold").textContent = texto;
+      return col;
+    }
+
+    // Últimas 4 líneas: respaldo | ingreso | promedio | cliente con más datos. Las anteriores son las reservas.
+    function dibujar(titulo, lineas) {
+      const card = document.createElement("div");
+      card.className = "card shadow-sm mb-4";
+      const n = lineas.length - 4;
+      card.innerHTML = `<div class="card-body">
+        <h2 class="h4 mb-0"></h2><hr />
+        <div class="mb-3"><div class="fw-semibold mb-1">Servicios procesados:</div>
+        <div class="small text-secondary lista"></div></div><div class="row g-3 totales"></div></div>`;
+      card.querySelector("h2").textContent = titulo;
+      const lista = card.querySelector(".lista");
+      lineas.slice(0, n).forEach((detalle) => {
+        const f = document.createElement("div");
+        f.className = "py-1 border-bottom";
+        f.textContent = detalle;
+        lista.appendChild(f);
+      });
+      const tot = card.querySelector(".totales");
+      tot.appendChild(tarjetaTotal("Total recaudado por respaldo", valor(lineas[n])));
+      tot.appendChild(tarjetaTotal("Ingreso total del estudio", valor(lineas[n + 1])));
+      tot.appendChild(tarjetaTotal("Promedio de horas reservadas", valor(lineas[n + 2])));
+      tot.appendChild(tarjetaTotal("Cliente con mayor volumen de datos", valor(lineas[n + 3])));
+      document.getElementById("datasets").appendChild(card);
+    }
+
+    dibujar("Prueba Dataset A: Estudio de Podcast", lineasA);
+    dibujar("Prueba Dataset B: Estudio de Podcast", lineasB);
   </script>
 </body>
 

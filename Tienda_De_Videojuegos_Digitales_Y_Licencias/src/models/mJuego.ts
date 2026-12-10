@@ -39,9 +39,17 @@ export default class mJuego extends mItem {
   override montoFinal(): number {
     const conImpuesto = super.montoFinal() * 1.08;
     if (this.gamePass === true) {
-      return conImpuesto * 0.8;
+      return conImpuesto * 0.8 + this.seguroDigital();
     } else {
-      return conImpuesto;
+      return conImpuesto + this.seguroDigital();
+    }
+  }
+
+  override seguroDigital(): number {
+    if (this.gamePass === true) {
+      return 0;
+    } else {
+      return super.seguroDigital();
     }
   }
 

@@ -29,7 +29,19 @@ export abstract class mPrestamoEquipo {
   }
 
   abstract tarifaDiaria(): number;
-  abstract depositoGarantia(): number;
+  abstract porcentajeBaseDeposito(): number;
+
+  descuentoDeposito(): number {
+    return this.diaAlquiler >= 3 ? 0.05 : 0;
+  }
+
+  porcentajeDeposito(): number {
+    return this.porcentajeBaseDeposito() - this.descuentoDeposito();
+  }
+
+  depositoGarantia(): number {
+    return this.montoAlquiler() * this.porcentajeDeposito();
+  }
 
   montoAlquiler(): number {
     return this._seguroBasico + this.tarifaDiaria() * this.diaAlquiler;

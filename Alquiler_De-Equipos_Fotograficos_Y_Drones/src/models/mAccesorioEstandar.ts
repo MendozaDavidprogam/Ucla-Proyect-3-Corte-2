@@ -9,7 +9,7 @@ export class mAccesorioEstandar extends mPrestamoEquipo {
     return 4.0;
   }
 
-  override depositoGarantia(): number {
-    return this.montoAlquiler() * 0.2;
+  override porcentajeBaseDeposito(): number {
+    return 0.2;
   }
 }

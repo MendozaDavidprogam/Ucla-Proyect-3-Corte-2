@@ -25,8 +25,11 @@ export default class Servicio {
     get tipoServicio() {
         return this._tipoServicio;
     }
+    cargoRespaldo() {
+        return this.respaldoTemporal() * 0.10;
+    }
     montoTotal() {
-        return this.horaReservada * 12;
+        return this.horaReservada * 12 + this.cargoRespaldo();
     }
     servicio() {
         return "Estandar";

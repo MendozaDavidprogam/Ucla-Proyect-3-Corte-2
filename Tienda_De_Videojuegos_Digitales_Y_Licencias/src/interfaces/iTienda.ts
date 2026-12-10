@@ -4,10 +4,12 @@ export interface iTienda {
   listarItem({ detalle }: { detalle: string }): void;
 
   reportar({
+    totalSeguros,
     totalFacturado,
     totalBonos,
     totalNube,
   }: {
+    totalSeguros: number;
     totalFacturado: number;
     totalBonos: number;
     totalNube: number;

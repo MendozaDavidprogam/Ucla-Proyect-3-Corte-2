@@ -15,8 +15,14 @@ export class mDron extends mPrestamoEquipo {
         const tarifaBaseDron = 22.0;
         return this._licenciaVuelo ? tarifaBaseDron * 0.85 : tarifaBaseDron;
     }
-    depositoGarantia() {
-        return this.montoAlquiler() * 0.8;
+    porcentajeBaseDeposito() {
+        return 0.8;
+    }
+    descuentoDeposito() {
+        if (this._licenciaVuelo) {
+            return super.descuentoDeposito() * 2;
+        }
+        return super.descuentoDeposito();
     }
 }
 //# sourceMappingURL=mDron.js.map

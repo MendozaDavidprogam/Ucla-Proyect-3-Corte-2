@@ -11,58 +11,51 @@
 </head>
 <body class="bg-light">
     <div class="container py-4" style="max-width: 720px;">
-        <section id="prueba" class="card shadow-sm mb-4">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 class="h4 mb-0">Prueba del dataset: Alquiler de Equipos</h2>
-                </div>
-
-                <hr />
-
-                <div class="mb-3">
-                    <div class="fw-semibold mb-1">Contratos procesados:</div>
-                    <div id="prueba_lstContratos" class="small text-secondary"></div>
-                </div>
-
-                <div class="row g-3">
-                    <div class="col-sm-4">
-                        <div class="p-3 bg-body-tertiary rounded border h-100">
-                            <div class="text-muted small">Ingreso total por alquileres</div>
-                            <div class="fs-5 fw-bold"><span id="prueba_lblIngreso">$0.00</span></div>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="p-3 bg-body-tertiary rounded border h-100">
-                            <div class="text-muted small">Total en depósitos de garantía</div>
-                            <div class="fs-5 fw-bold"><span id="prueba_lblDepositos">$0.00</span></div>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="p-3 bg-body-tertiary rounded border h-100">
-                            <div class="text-muted small">Promedio de días de alquiler</div>
-                            <div class="fs-5 fw-bold"><span id="prueba_lblPromedio">0.00 días</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <section id="datasets"></section>
     </div>
 
+    <!-- Al importar el módulo se ejecutan los bloques del profesor (Dataset A y Dataset B) y se obtienen sus líneas -->
     <script type="module">
-        import { lineas } from "./dist/pruebaDataset.js";
-
-        const lst = document.getElementById("prueba_lstContratos");
-        lineas.slice(0, 5).forEach((detalle) => {
-            const linea = document.createElement("div");
-            linea.className = "py-1 border-bottom";
-            linea.textContent = detalle;
-            lst.appendChild(linea);
-        });
+        import { lineasA, lineasB } from "./dist/pruebaDataset.js";
 
         const valor = (linea) => linea.split(": ")[1];
-        document.getElementById("prueba_lblIngreso").textContent = valor(lineas[5]);
-        document.getElementById("prueba_lblDepositos").textContent = valor(lineas[6]);
-        document.getElementById("prueba_lblPromedio").textContent = valor(lineas[7]);
+
+        function tarjetaTotal(titulo, texto) {
+            const col = document.createElement("div");
+            col.className = "col-sm-4";
+            col.innerHTML = `<div class="p-3 bg-body-tertiary rounded border h-100">
+                <div class="text-muted small"></div><div class="fs-5 fw-bold"></div></div>`;
+            col.querySelector(".small").textContent = titulo;
+            col.querySelector(".fw-bold").textContent = texto;
+            return col;
+        }
+
+        // Últimas 3 líneas: ingreso | depósitos | promedio de días. Las anteriores son los contratos.
+        function dibujar(titulo, lineas) {
+            const card = document.createElement("div");
+            card.className = "card shadow-sm mb-4";
+            const n = lineas.length - 3;
+            card.innerHTML = `<div class="card-body">
+                <h2 class="h4 mb-0"></h2><hr />
+                <div class="mb-3"><div class="fw-semibold mb-1">Contratos procesados:</div>
+                <div class="small text-secondary lista"></div></div><div class="row g-3 totales"></div></div>`;
+            card.querySelector("h2").textContent = titulo;
+            const lista = card.querySelector(".lista");
+            lineas.slice(0, n).forEach((detalle) => {
+                const f = document.createElement("div");
+                f.className = "py-1 border-bottom";
+                f.textContent = detalle;
+                lista.appendChild(f);
+            });
+            const tot = card.querySelector(".totales");
+            tot.appendChild(tarjetaTotal("Ingreso total por alquileres", valor(lineas[n])));
+            tot.appendChild(tarjetaTotal("Total en depósitos de garantía", valor(lineas[n + 1])));
+            tot.appendChild(tarjetaTotal("Promedio de días de alquiler", valor(lineas[n + 2])));
+            document.getElementById("datasets").appendChild(card);
+        }
+
+        dibujar("Prueba Dataset A: Alquiler de Equipos", lineasA);
+        dibujar("Prueba Dataset B: Alquiler de Equipos", lineasB);
     </script>
 </body>
 </html>
